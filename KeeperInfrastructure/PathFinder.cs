@@ -12,14 +12,14 @@ public class PathFinder(IMemoryCache memoryCache)
         return Path.Combine(GetGoogleDrivePath(), "Keeper2026");
     }
 
-    public string GetBackupFolder()
-    {
-        return Path.Combine(GetDataFolder(), "backup");
-    }
-
     public string GetJsonBackupFolder()
     {
         return Path.Combine(GetDataFolder(), "jsonBackup");
+    }
+
+   public string GetModelJsonBackupFolder()
+    {
+        return Path.Combine(GetDataFolder(), "modelJsonBackup");
     }
 
     public string GetCsvBackupFolder()

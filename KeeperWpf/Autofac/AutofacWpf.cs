@@ -69,6 +69,7 @@ public sealed class AutofacWpf : Module
         RegisterRepositories(builder);
 
         builder.RegisterType<KeeperDomainModelToSqliteSaver>().InstancePerLifetimeScope();
+        builder.RegisterType<KeeperDataModelToSqliteSaver>().InstancePerLifetimeScope();
 
         // глобальная модель данных приложения
         builder.RegisterType<KeeperDataModel>().InstancePerLifetimeScope();

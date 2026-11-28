@@ -84,7 +84,7 @@ public class ShellViewModel(IWindowManager windowManager, KeeperDataModel keeper
     public override async Task<bool> CanCloseAsync(CancellationToken cancellationToken = default)
     {
         await accountRepository.UpdateTree(keeperDataModel.FlattenAccountTree());
-        await MainMenuViewModel.SaveDomainInBackupFiles();
+        await MainMenuViewModel.SaveDataModelInBackupFiles();
         return await base.CanCloseAsync(cancellationToken);
     }
 }

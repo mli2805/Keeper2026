@@ -7,7 +7,8 @@ using System.Windows;
 namespace KeeperWpf;
 
 [ExportViewModel(ViewModelLifetime.SingleInstance)]
-public class LoadingProgressViewModel(PathFinder pathFinder, KeeperDomainModelToSqliteSaver toSqlite) : Screen
+public class LoadingProgressViewModel(PathFinder pathFinder, 
+    KeeperDomainModelToSqliteSaver toSqlite, KeeperDataModelToSqliteSaver keeperDataModelToSqliteSaver) : Screen
 {
     private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
 
@@ -35,12 +36,48 @@ public class LoadingProgressViewModel(PathFinder pathFinder, KeeperDomainModelTo
 
     private async Task<bool> Load()
     {
+        var keeperDataModel = await TryLoadDataModelFromBackupFiles();
+        if (keeperDataModel == null) return false;
+
+        WritingToDbMessage = "Запись в базу данных...";
+        await keeperDataModelToSqliteSaver.SaveModelToDb(keeperDataModel);
+        return true;
+    }
+
+    
+    private async Task<bool> Load1()
+    {
         var keeperDomainModel = await TryLoadAllFromBackupFiles();
         if (keeperDomainModel == null) return false;
 
         WritingToDbMessage = "Запись в базу данных...";
         await toSqlite.SaveModelToDb(keeperDomainModel);
         return true;
+    }
+
+    
+
+    private async Task<KeeperDataModel?> TryLoadDataModelFromBackupFiles()
+    {
+        var backupFolder = pathFinder.GetModelJsonBackupFolder();
+
+        KeeperDataModel? keeperDataModel;
+        try
+        {
+            keeperDataModel = await KeeperDataModelFromJsonLoader.LoadAllFromJsonFiles(backupFolder);
+            if (keeperDataModel is null)
+            {
+                MessageBox.Show("Ошибка при загрузке данных из JSON файлов.");
+                return null;
+            }
+        }
+        catch (IOException ex)
+        {
+            MessageBox.Show($"Ошибка при загрузке данных из JSON файлов: {ex.Message}");
+            return null;
+        }
+
+        return keeperDataModel;
     }
 
     private async Task<KeeperDomainModel?> TryLoadAllFromBackupFiles()

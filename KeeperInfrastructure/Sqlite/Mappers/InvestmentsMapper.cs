@@ -1,9 +1,51 @@
 ﻿using KeeperDomain;
+using KeeperModels;
 
 namespace KeeperInfrastructure;
 
 public static class InvestmentsMapper
 {
+    public static TrustAssetEf ToEf(this TrustAssetModel asset)
+    {
+        return new TrustAssetEf
+        {
+            Id = asset.Id,
+            TrustAccountId = asset.TrustAccount.Id,
+            Ticker = asset.Ticker,
+            Title = asset.Title,
+            StockMarket = asset.StockMarket,
+            AssetType = asset.AssetType,
+            Nominal = asset.AssetType == AssetType.Bond ? asset.Nominal : null,
+            BondCouponDurationValue = asset.AssetType == AssetType.Bond ? asset.BondCouponPeriod.Value : null,
+            BondCouponDuration = asset.AssetType == AssetType.Bond ? asset.BondCouponPeriod.Scale : null,
+            CouponRate = asset.AssetType == AssetType.Bond ? asset.CouponRate : null,
+            PreviousCouponDate = asset.AssetType == AssetType.Bond ? asset.PreviousCouponDate : null,
+            BondExpirationDate = asset.AssetType == AssetType.Bond ? asset.BondExpirationDate : null,
+            Comment = asset.Comment
+        };
+    }
+
+    public static TrustTransactionEf ToEf(this TrustTranModel transaction)
+    {
+        return new TrustTransactionEf
+        {
+            Id = transaction.Id,
+            InvestOperationType = transaction.InvestOperationType,
+            Timestamp = transaction.Timestamp,
+            AccountId = transaction.AccountItemModel?.Id ?? 0,
+            TrustAccountId = transaction.TrustAccount.Id,
+            CurrencyAmount = transaction.CurrencyAmount,
+            CouponAmount = transaction.CouponAmount,
+            Currency = transaction.Currency,
+            AssetAmount = transaction.AssetAmount,
+            AssetId = transaction.Asset.Id,
+            PurchaseFee = transaction.BuySellFee,
+            PurchaseFeeCurrency = transaction.BuySellFeeCurrency,
+            FeePaymentOperationId = transaction.FeePaymentOperationId,
+            Comment = transaction.Comment
+        };
+    }
+
     public static TrustAccountEf ToEf(this TrustAccount trustAccount)
     {
         return new TrustAccountEf

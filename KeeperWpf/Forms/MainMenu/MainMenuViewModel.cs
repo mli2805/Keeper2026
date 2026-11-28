@@ -142,7 +142,7 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
                 await ShowPayCardsForm();
                 break;
             case Key.S:
-                await SaveDomainInBackupFiles();
+                await SaveDataModelInBackupFiles();
                 break;
             case Key.E:
                 break;
@@ -178,7 +178,7 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
             shellPartsBinder.JustToForceBalanceRecalculation = DateTime.Now;
             await bankAccountMemoViewModel.Initialize(); // вот здесь считаются остатки и обороты по счетам
             SetAccountsWithLimitExceededCount();
-            await SaveDomainInBackupFiles();
+            await SaveDataModelInBackupFiles();
         }
     }
 
@@ -188,7 +188,7 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         await windowManager.ShowDialogAsync(ratesViewModel);
 
         //_shellPartsBinder.JustToForceBalanceRecalculation = DateTime.Now;
-        await SaveDomainInBackupFiles();
+        await SaveDataModelInBackupFiles();
     }
 
     public async Task ShowMonthAnalysisForm()
@@ -312,7 +312,7 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         investmentTransactionsViewModel.Initialize();
         await windowManager.ShowWindowAsync(investmentTransactionsViewModel);
         shellPartsBinder.JustToForceBalanceRecalculation = DateTime.Now;
-        await SaveDomainInBackupFiles();
+        await SaveDataModelInBackupFiles();
     }
 
     public async Task ShowInvestmentAnalysisForm()
@@ -370,16 +370,13 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         await windowManager.ShowDialogAsync(buttonCollectionBuilderViewModel);
     }
 
-    public async Task SaveDomainInBackupFiles()
+    public async Task SaveDataModelInBackupFiles()
     {
         shellPartsBinder.FooterVisibility = Visibility.Visible;
         try
         {
-            var keeperModel = keeperDataModel.FromModel();
-            var jsonBackupFolder = pathFinder.GetJsonBackupFolder();
-           
-
-            var exception = await keeperModel.SaveToJsonFiles(jsonBackupFolder);
+            var jsonBackupFolder = pathFinder.GetModelJsonBackupFolder();
+            var exception = await keeperDataModel.SaveToJsonFiles(jsonBackupFolder);
             if (exception != null)
             {
                 MessageBox.Show("Ошибка при сохранении резервной копии в JSON файлы: " + exception.Message);
@@ -404,6 +401,39 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
             shellPartsBinder.FooterVisibility = Visibility.Hidden;
         }
     }
+
+    //public async Task SaveDomainInBackupFiles()
+    //{
+    //    shellPartsBinder.FooterVisibility = Visibility.Visible;
+    //    try
+    //    {
+    //        var keeperDomainModel = keeperDataModel.FromModel();
+    //        var jsonBackupFolder = pathFinder.GetJsonBackupFolder();
+    //        var exception = await keeperDomainModel.SaveToJsonFiles(jsonBackupFolder);
+    //        if (exception != null)
+    //        {
+    //            MessageBox.Show("Ошибка при сохранении резервной копии в JSON файлы: " + exception.Message);
+    //            return;
+    //        }
+
+    //        var zipException = await BackupZipper.ZipFiles(jsonBackupFolder, "*.json");
+    //        if (zipException != null)
+    //        {
+    //            MessageBox.Show("Ошибка при архивировании JSON файлов резервной копии: " + zipException.Message);
+    //            return;
+    //        }
+
+    //        var deleteException = await BackupZipper.DeleteFiles(jsonBackupFolder, "*.json");
+    //        if (deleteException != null)
+    //        {
+    //            MessageBox.Show("Ошибка при удалении JSON файлов резервной копии: " + deleteException.Message);
+    //        }
+    //    }
+    //    finally
+    //    {
+    //        shellPartsBinder.FooterVisibility = Visibility.Hidden;
+    //    }
+    //}
 
     public void Calculator()
     {
