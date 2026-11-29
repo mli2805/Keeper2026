@@ -1,6 +1,4 @@
-﻿using KeeperDomain;
-
-namespace KeeperInfrastructure;
+﻿namespace KeeperInfrastructure;
 
 public class FuellingEf
 {
