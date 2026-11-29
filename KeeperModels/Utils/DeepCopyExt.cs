@@ -1,6 +1,7 @@
-﻿using System.Xml.Serialization;
+﻿using System.IO;
+using System.Xml.Serialization;
 
-namespace KeeperDomain;
+namespace KeeperModels;
 
 public static class DeepCopyExt
 {

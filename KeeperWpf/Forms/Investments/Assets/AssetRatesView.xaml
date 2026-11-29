@@ -6,7 +6,7 @@
         xmlns:keeperWpf="clr-namespace:KeeperWpf"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:cal="http://www.caliburnproject.org"
-        xmlns:keeperDomain="clr-namespace:KeeperDomain;assembly=KeeperDomain"
+        xmlns:keeperModels="clr-namespace:KeeperModels;assembly=KeeperModels"
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
         mc:Ignorable="d"
         Height="450" SizeToContent="Width" WindowStartupLocation="CenterOwner" 
@@ -14,7 +14,7 @@
     <Window.Resources>
         <ObjectDataProvider MethodName="GetValues" ObjectType="{x:Type sys:Enum}" x:Key="GetEnumValues">
             <ObjectDataProvider.MethodParameters>
-                <x:Type TypeName="keeperDomain:CurrencyCode"/>
+                <x:Type TypeName="keeperModels:CurrencyCode"/>
             </ObjectDataProvider.MethodParameters>
         </ObjectDataProvider>
     </Window.Resources>  
@@ -58,14 +58,14 @@
                                                  StringFormat=dd/MM/yyyy,
                                        Mode=TwoWay,
                                        UpdateSourceTrigger=PropertyChanged}"
-                                        d:DataContext="{d:DesignInstance keeperDomain:TrustAssetRate}" />
+                                        d:DataContext="{d:DesignInstance keeperModels:TrustAssetRate}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Date,
                                                  StringFormat=dd/MM/yyyy}"
-                                       d:DataContext="{d:DesignInstance keeperDomain:TrustAssetRate}" />
+                                       d:DataContext="{d:DesignInstance keeperModels:TrustAssetRate}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

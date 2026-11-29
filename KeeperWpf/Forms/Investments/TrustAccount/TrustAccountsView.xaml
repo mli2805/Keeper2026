@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
-        xmlns:keeperDomain="clr-namespace:KeeperDomain;assembly=KeeperDomain"
+        xmlns:keeperModels="clr-namespace:KeeperModels;assembly=KeeperModels"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:cal="http://www.caliburnproject.org"
         xmlns:keeperWpf="clr-namespace:KeeperWpf"
@@ -14,12 +14,12 @@
     <Window.Resources>
         <ObjectDataProvider MethodName="GetValues" ObjectType="{x:Type sys:Enum}" x:Key="GetEnumValues">
             <ObjectDataProvider.MethodParameters>
-                <x:Type TypeName="keeperDomain:CurrencyCode"/>
+                <x:Type TypeName="keeperModels:CurrencyCode"/>
             </ObjectDataProvider.MethodParameters>
         </ObjectDataProvider>
         <ObjectDataProvider MethodName="GetValues" ObjectType="{x:Type sys:Enum}" x:Key="GetMarketEnumValues">
             <ObjectDataProvider.MethodParameters>
-                <x:Type TypeName="keeperDomain:StockMarket"/>
+                <x:Type TypeName="keeperModels:StockMarket"/>
             </ObjectDataProvider.MethodParameters>
         </ObjectDataProvider>
     </Window.Resources>

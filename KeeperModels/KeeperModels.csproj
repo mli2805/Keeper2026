@@ -12,8 +12,4 @@
 	  <PackageReference Include="Caliburn.Micro" Version="5.0.258" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\KeeperDomain\KeeperDomain.csproj" />
-	</ItemGroup>
-
 </Project>

@@ -6,7 +6,7 @@
         xmlns:keeperWpf="clr-namespace:KeeperWpf"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:oxy="http://oxyplot.org/wpf"
-        xmlns:keeperDomain="clr-namespace:KeeperDomain;assembly=KeeperDomain"
+        xmlns:keeperModels="clr-namespace:KeeperModels;assembly=KeeperModels"
         xmlns:cal="http://www.caliburnproject.org"
         Height="700" Width="1800" WindowState="Maximized"
         mc:Ignorable="d" d:DataContext="{d:DesignInstance keeperWpf:SalaryViewModel}">
@@ -105,14 +105,14 @@
                                   StringFormat=dd/MM/yyyy,
                         Mode=TwoWay,
                         UpdateSourceTrigger=PropertyChanged}"
-                                        d:DataContext="{d:DesignInstance keeperDomain:SalaryChange}" />
+                                        d:DataContext="{d:DesignInstance keeperModels:SalaryChange}" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding FirstReceived,
                                   StringFormat=MMMM yyyy}"
-                                       d:DataContext="{d:DesignInstance keeperDomain:SalaryChange}" />
+                                       d:DataContext="{d:DesignInstance keeperModels:SalaryChange}" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>

@@ -15,7 +15,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\KeeperDomain\KeeperDomain.csproj" />
 		<ProjectReference Include="..\KeeperModels\KeeperModels.csproj" />
 	</ItemGroup>
 

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:keeperWpf="clr-namespace:KeeperWpf"
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
-        xmlns:keeperDomain="clr-namespace:KeeperDomain;assembly=KeeperDomain"
+        xmlns:keeperModels="clr-namespace:KeeperModels;assembly=KeeperModels"
         SizeToContent="WidthAndHeight" WindowStartupLocation="CenterOwner"
         mc:Ignorable="d" 
         d:DataContext="{d:DesignInstance keeperWpf:OneInvestTranViewModel}">
@@ -13,7 +13,7 @@
         <ResourceDictionary>
             <ObjectDataProvider MethodName="GetValues" ObjectType="{x:Type sys:Enum}" x:Key="GetEnumValues">
                 <ObjectDataProvider.MethodParameters>
-                    <x:Type TypeName="keeperDomain:CurrencyCode"/>
+                    <x:Type TypeName="keeperModels:CurrencyCode"/>
                 </ObjectDataProvider.MethodParameters>
             </ObjectDataProvider> </ResourceDictionary>
     </Window.Resources>

@@ -1,5 +1,5 @@
 ﻿// ReSharper disable InconsistentNaming
-namespace KeeperDomain;
+namespace KeeperModels;
 
 public enum CurrencyCode
 {
