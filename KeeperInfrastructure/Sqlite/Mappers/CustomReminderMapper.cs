@@ -19,20 +19,6 @@ public static class CustomReminderMapper
         return entity;
     }
 
-    public static CustomReminderEf ToEf(this CustomReminder item)
-    {
-        CustomReminderEf entity = new()
-        {
-            Id = item.Id,
-            TriggerDate = item.TriggerDate,
-            Every = item.Every.Dump(false),
-            Memo = item.Memo
-        };
-        return entity;
-    }
-
-  
-
     public static CustomReminderModel ToModel(this CustomReminderEf ef)
     {
         return new CustomReminderModel

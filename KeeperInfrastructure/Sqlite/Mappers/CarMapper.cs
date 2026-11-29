@@ -4,36 +4,6 @@ namespace KeeperInfrastructure;
 
 public static class CarMapper
 {
-    public static CarEf ToEf(this KeeperDomain.Car car)
-    {
-        return new CarEf
-        {
-            Id = car.Id,
-            CarAccountId = car.CarAccountId,
-            Title = car.Title,
-            IssueYear = car.IssueYear,
-            Vin = car.Vin,
-            StateRegNumber = car.StateRegNumber,
-            PurchaseDate = car.PurchaseDate,
-            PurchaseMileage = car.PurchaseMileage,
-            PurchasePrice = car.PurchasePrice,
-            SaleDate = car.SaleDate,
-            SaleMileage = car.SaleMileage,
-            SalePrice = car.SalePrice,
-            Comment = car.Comment
-        };
-    }
-
-    public static CarYearMileageEf ToEf(this KeeperDomain.CarYearMileage carYearMileage)
-    {
-        return new CarYearMileageEf
-        {
-            Id = carYearMileage.Id,
-            CarId = carYearMileage.CarId,
-            Odometer = carYearMileage.Odometer
-        };
-    }
-
     public static CarModel ToModel(this CarEf carEf)
     {
         return new CarModel

@@ -5,34 +5,6 @@ namespace KeeperInfrastructure;
 
 public static class BankAccountMemoMapper
 {
-    public static BankAccountMemoEf ToEf(this BankAccountMemo domain)
-    {
-        return new BankAccountMemoEf
-        {
-            Id = domain.Id,
-            AccountId = domain.AccountId,
-            BalanceLess = domain.BalanceLess,
-            BalanceMore = domain.BalanceMore,
-            PaymentsLess = domain.PaymentsLess,
-            PaymentsMore = domain.PaymentsMore,
-            Comment = domain.Comment
-        };
-    }
-
-    public static BankAccountMemo FromEf(this BankAccountMemoEf ef)
-    {
-        return new BankAccountMemo
-        {
-            Id = ef.Id,
-            AccountId = ef.AccountId,
-            BalanceLess = ef.BalanceLess,
-            BalanceMore = ef.BalanceMore,
-            PaymentsLess = ef.PaymentsLess,
-            PaymentsMore = ef.PaymentsMore,
-            Comment = ef.Comment
-        };
-    }
-
     public static BankAccountMemoModel ToModel(this BankAccountMemoEf ef, Dictionary<int, AccountItemModel> acMoDict)
     {
         return new BankAccountMemoModel()

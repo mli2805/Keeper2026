@@ -83,53 +83,6 @@ public static class ModelsToDomain
         return durationModel.IsPerpetual ? new Duration() : new Duration(durationModel.Value, durationModel.Scale);
     }
 
-    public static List<MoneyBackRules> FromModel(this List<MoneyBackRulesModel> moneyBackRulesModels)
-    {
-        return moneyBackRulesModels.Select(m => m.FromModel()).ToList();
-    }
-
-    private static MoneyBackRules FromModel(this MoneyBackRulesModel moneyBackRulesModel)
-    {
-        return new MoneyBackRules()
-        {
-            Id = moneyBackRulesModel.Id,
-            DepositOfferId = moneyBackRulesModel.DepositOfferId,
-            StartDate = moneyBackRulesModel.StartDate,
-            MoneyBackType = moneyBackRulesModel.MoneyBackType,
-            MoneyBackWhen = moneyBackRulesModel.MoneyBackWhen,
-            Percent = moneyBackRulesModel.Percent,
-            MinPurchaseAmount = moneyBackRulesModel.MinPurchaseAmount,
-            MaxPurchaseAmount = moneyBackRulesModel.MaxPurchaseAmount,
-            MaxMoneyBackAmount = moneyBackRulesModel.MaxMoneyBackAmount,
-            MinMonthPurchasesAmount = moneyBackRulesModel.MinMonthPurchasesAmount,
-            Comment = moneyBackRulesModel.Comment,
-        };
-    }
-
-    public static MoneyBackCategory FromModel(this MoneyBackCategoryModel moneyBackSpecificRuleModel)
-    {
-        return new MoneyBackCategory()
-        {
-            Id = moneyBackSpecificRuleModel.Id,
-            MoneyBackRulesId = moneyBackSpecificRuleModel.MoneyBackRulesId,
-            MCC = moneyBackSpecificRuleModel.MCC,
-            Name = moneyBackSpecificRuleModel.Name,
-            Description = moneyBackSpecificRuleModel.Description,
-            Percent = moneyBackSpecificRuleModel.Percent,
-        };
-    }
-
-    public static MoneyBackPartner FromModel(this MoneyBackPartnerModel moneyBackPartnerModel)
-    {
-        return new MoneyBackPartner()
-        {
-            Id = moneyBackPartnerModel.Id,
-            MoneyBackRulesId = moneyBackPartnerModel.MoneyBackRulesId,
-            Name = moneyBackPartnerModel.Name,
-            Percent = moneyBackPartnerModel.Percent,
-        };
-    }
-
     public static UtilityMeters FromModel(this UtilityMetersModel model)
     {
         return new UtilityMeters
@@ -191,71 +144,6 @@ public static class ModelsToDomain
             PurchaseFeeCurrency = transaction.BuySellFeeCurrency,
             FeePaymentOperationId = transaction.FeePaymentOperationId,
             Comment = transaction.Comment,
-        };
-    }
-
-    public static ButtonCollection FromModel(this ButtonCollectionModel model)
-    {
-        return new ButtonCollection()
-        {
-            Id = model.Id,
-            Name = model.Name,
-            AccountIds = model.AccountModels.Select(m => m.Id).ToList(),
-        };
-    }
-
-    public static Car FromModel(this CarModel model)
-    {
-        return new Car()
-        {
-            Id = model.Id,
-            CarAccountId = model.CarAccountId,
-            Title = model.Title,
-            IssueYear = model.IssueYear,
-            Vin = model.Vin,
-            StateRegNumber = model.StateRegNumber,
-            PurchaseDate = model.PurchaseDate,
-            PurchaseMileage = model.PurchaseMileage,
-            PurchasePrice = model.PurchasePrice,
-            SaleDate = model.SaleDate,
-            SaleMileage = model.SaleMileage,
-            SalePrice = model.SalePrice,
-            Comment = model.Comment,
-        };
-    }
-
-    public static CarYearMileage FromModel(this YearMileageModel model)
-    {
-        return new CarYearMileage()
-        {
-            Id = model.Id,
-            CarId = model.CarId,
-            Odometer = model.Odometer,
-        };
-    }
-
-    public static BankAccountMemo FromModel(this BankAccountMemoModel model)
-    {
-        return new BankAccountMemo
-        {
-            Id = model.Id,
-            AccountId = model.Account.Id,
-            BalanceLess = model.BalanceLess.IsOn ? model.BalanceLess.LimitValue : null,
-            BalanceMore = model.BalanceMore.IsOn ? model.BalanceMore.LimitValue : null,
-            PaymentsLess = model.PaymentsLess.IsOn ? model.PaymentsLess.LimitValue : null,
-            PaymentsMore = model.PaymentsMore.IsOn ? model.PaymentsMore.LimitValue : null,
-            Comment = model.Comment
-        };
-    }
-
-    public static CustomReminder FromModel(this CustomReminderModel model)
-    {
-        return new CustomReminder
-        {
-            Id = model.Id,
-            TriggerDate = model.TriggerDate,
-            Every = model.Every,
-            Memo = model.Memo
         };
     }
 

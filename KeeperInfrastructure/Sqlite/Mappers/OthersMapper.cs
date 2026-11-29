@@ -75,16 +75,6 @@ public static class OthersMapper
         };
     }
 
-    public static ButtonCollectionEf ToEf(this ButtonCollection bc)
-    {
-        return new ButtonCollectionEf
-        {
-            Id = bc.Id,
-            Name = bc.Name,
-            AccountIdsString = bc.AccountIds.Count > 0 ? string.Join(";", bc.AccountIds) : ""
-        };
-    }
-
     public static ButtonCollectionEf ToEf(this ButtonCollectionModel bcm)
     {
         return new ButtonCollectionEf
@@ -92,18 +82,6 @@ public static class OthersMapper
             Id = bcm.Id,
             Name = bcm.Name,
             AccountIdsString = bcm.AccountModels.Count > 0 ? string.Join(";", bcm.AccountModels.Select(am => am.Id)) : ""
-        };
-    }
-
-    public static ButtonCollection FromEf(this ButtonCollectionEf bcEf)
-    {
-        return new ButtonCollection
-        {
-            Id = bcEf.Id,
-            Name = bcEf.Name,
-            AccountIds = !string.IsNullOrEmpty(bcEf.AccountIdsString)
-                ? bcEf.AccountIdsString.Split(';').Select(s => int.Parse(s.Trim())).ToList()
-                : new List<int>()
         };
     }
 
