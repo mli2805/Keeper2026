@@ -1,4 +1,7 @@
-﻿using KeeperInfrastructure;
+﻿using System.IO;
+using System.Text.Json;
+using KeeperDomain;
+using KeeperInfrastructure;
 using KeeperModels;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -33,8 +36,22 @@ public static class DbTestHelper
         await using var ctx = new KeeperDbContext(options);
         await ctx.Database.EnsureCreatedAsync();
 
-        var keeperDomainModel =
-            await KeeperDomainModelFromJsonLoader.LoadAllFromJsonFiles(@"..\..\..\JsonFiles");
+        var keeperDomainModel = new KeeperDomainModel();
+        var serializerOptions = new JsonSerializerOptions { IncludeFields = true };
+        foreach (var property in typeof(KeeperDomainModel).GetProperties())
+        {
+            if (!property.PropertyType.IsGenericType ||
+                property.PropertyType.GetGenericTypeDefinition() != typeof(List<>))
+            {
+                continue;
+            }
+
+            var filePath = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "JsonFiles", property.Name + ".json");
+            await using var stream = File.OpenRead(filePath);
+            var collection = await JsonSerializer.DeserializeAsync(stream, property.PropertyType, serializerOptions)
+                ?? throw new JsonException($"Expected a JSON array in '{filePath}', but found null.");
+            property.SetValue(keeperDomainModel, collection);
+        }
 
         var toSqlite = new KeeperDomainModelToSqliteSaver(new TestDbContextFactory(options));
         await toSqlite.SaveModelToDb(keeperDomainModel);

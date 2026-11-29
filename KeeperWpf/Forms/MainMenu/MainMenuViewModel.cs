@@ -402,39 +402,6 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         }
     }
 
-    //public async Task SaveDomainInBackupFiles()
-    //{
-    //    shellPartsBinder.FooterVisibility = Visibility.Visible;
-    //    try
-    //    {
-    //        var keeperDomainModel = keeperDataModel.FromModel();
-    //        var jsonBackupFolder = pathFinder.GetJsonBackupFolder();
-    //        var exception = await keeperDomainModel.SaveToJsonFiles(jsonBackupFolder);
-    //        if (exception != null)
-    //        {
-    //            MessageBox.Show("Ошибка при сохранении резервной копии в JSON файлы: " + exception.Message);
-    //            return;
-    //        }
-
-    //        var zipException = await BackupZipper.ZipFiles(jsonBackupFolder, "*.json");
-    //        if (zipException != null)
-    //        {
-    //            MessageBox.Show("Ошибка при архивировании JSON файлов резервной копии: " + zipException.Message);
-    //            return;
-    //        }
-
-    //        var deleteException = await BackupZipper.DeleteFiles(jsonBackupFolder, "*.json");
-    //        if (deleteException != null)
-    //        {
-    //            MessageBox.Show("Ошибка при удалении JSON файлов резервной копии: " + deleteException.Message);
-    //        }
-    //    }
-    //    finally
-    //    {
-    //        shellPartsBinder.FooterVisibility = Visibility.Hidden;
-    //    }
-    //}
-
     public void Calculator()
     {
         System.Diagnostics.Process.Start("calc");

@@ -8,7 +8,7 @@ namespace KeeperWpf;
 
 [ExportViewModel(ViewModelLifetime.SingleInstance)]
 public class LoadingProgressViewModel(PathFinder pathFinder, 
-    KeeperDomainModelToSqliteSaver toSqlite, KeeperDataModelToSqliteSaver keeperDataModelToSqliteSaver) : Screen
+    KeeperDataModelToSqliteSaver keeperDataModelToSqliteSaver) : Screen
 {
     private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
 
@@ -45,18 +45,6 @@ public class LoadingProgressViewModel(PathFinder pathFinder,
     }
 
     
-    private async Task<bool> Load1()
-    {
-        var keeperDomainModel = await TryLoadAllFromBackupFiles();
-        if (keeperDomainModel == null) return false;
-
-        WritingToDbMessage = "Запись в базу данных...";
-        await toSqlite.SaveModelToDb(keeperDomainModel);
-        return true;
-    }
-
-    
-
     private async Task<KeeperDataModel?> TryLoadDataModelFromBackupFiles()
     {
         var backupFolder = pathFinder.GetModelJsonBackupFolder();
@@ -78,29 +66,6 @@ public class LoadingProgressViewModel(PathFinder pathFinder,
         }
 
         return keeperDataModel;
-    }
-
-    private async Task<KeeperDomainModel?> TryLoadAllFromBackupFiles()
-    {
-        var backupFolder = pathFinder.GetJsonBackupFolder();
-
-        KeeperDomainModel? keeperDomainModel;
-        try
-        {
-            keeperDomainModel = await KeeperDomainModelFromJsonLoader.LoadAllFromJsonFiles(backupFolder);
-            if (keeperDomainModel is null)
-            {
-                MessageBox.Show("Ошибка при загрузке данных из JSON файлов.");
-                return null;
-            }
-        }
-        catch (IOException ex)
-        {
-            MessageBox.Show($"Ошибка при загрузке данных из JSON файлов: {ex.Message}");
-            return null;
-        }
-
-        return keeperDomainModel;
     }
 
     public async Task Cancel()
