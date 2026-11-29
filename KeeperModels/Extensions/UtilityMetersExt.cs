@@ -1,7 +1,4 @@
-﻿using System;
-using System.Linq;
-
-namespace KeeperModels;
+﻿namespace KeeperModels;
 
 public static class UtilityMetersExt
 {

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace KeeperDomain;
+namespace KeeperModels;
 
 public class PayCard
 {

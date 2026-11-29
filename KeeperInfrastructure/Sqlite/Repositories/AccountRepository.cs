@@ -1,6 +1,4 @@
-﻿using KeeperDomain;
-using KeeperModels;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using Microsoft.EntityFrameworkCore;
 
 namespace KeeperInfrastructure;
@@ -8,11 +6,12 @@ namespace KeeperInfrastructure;
 [ExportRepository]
 public class AccountRepository(IDbContextFactory<KeeperDbContext> factory)
 {
-    public async Task<(ObservableCollection<AccountItemModel>, Dictionary<int, AccountItemModel>)?> GetAccountModelsTreeAndDict()
+    public async Task<(ObservableCollection<AccountItemModel>, 
+        Dictionary<int, AccountItemModel>)?> GetAccountModelsTreeAndDict()
     {
         await using var keeperDbContext = await factory.CreateDbContextAsync();
 
-        var accountPlaneList = await keeperDbContext.Accounts.Select(a => a.FromEf()).ToListAsync();
+        List<AccountEf> accountPlaneList = await keeperDbContext.Accounts.ToListAsync();
         if (accountPlaneList.Count == 0)
         {
             return null;
@@ -21,7 +20,7 @@ public class AccountRepository(IDbContextFactory<KeeperDbContext> factory)
         var deposits = await keeperDbContext.Deposits.Select(d => d.FromEf()).ToListAsync();
         var payCards = await keeperDbContext.PayCards.Select(pc => pc.FromEf()).ToListAsync();
 
-        var acMoDict = accountPlaneList.Select(a => a.ToModel()).ToDictionary(a => a.Id, a => a);
+        var acMoDict = accountPlaneList.ToDictionary(a => a.Id, a => a.ToModel());
         var accountsTree = new ObservableCollection<AccountItemModel>();
 
         // идем по списку accounts, но дерево строим из моделей
@@ -80,14 +79,28 @@ public class AccountRepository(IDbContextFactory<KeeperDbContext> factory)
     }
 
     // обновление иерархии аккаунтов (ParentId, ChildNumber, IsExpanded) после перетаскивания в дереве
-    public async Task UpdateTree(List<Account> accounts)
+    //public async Task UpdateTree(List<Account> accounts)
+    //{
+    //    await using var keeperDbContext = await factory.CreateDbContextAsync();
+    //    foreach (var account in accounts)
+    //    {
+    //        var accountEf = keeperDbContext.Accounts.First(a => a.Id == account.Id);
+    //        if (account.ParentId != 0)
+    //            accountEf.ParentId = account.ParentId;
+    //        accountEf.ChildNumber = account.ChildNumber;
+    //        accountEf.IsExpanded = account.IsExpanded;
+    //    }
+    //    await keeperDbContext.SaveChangesAsync();
+    //}
+
+    public async Task UpdateTree(List<AccountItemModel> accounts)
     {
         await using var keeperDbContext = await factory.CreateDbContextAsync();
         foreach (var account in accounts)
         {
             var accountEf = keeperDbContext.Accounts.First(a => a.Id == account.Id);
-            if (account.ParentId != 0)
-                accountEf.ParentId = account.ParentId;
+            if (account.Parent != null)
+                accountEf.ParentId = account.Parent.Id;
             accountEf.ChildNumber = account.ChildNumber;
             accountEf.IsExpanded = account.IsExpanded;
         }

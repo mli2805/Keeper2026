@@ -1,6 +1,4 @@
-﻿using KeeperModels;
-
-namespace KeeperInfrastructure;
+﻿namespace KeeperInfrastructure;
 
 public static class CarMapper
 {

@@ -1,7 +1,4 @@
-﻿using KeeperDomain;
-using KeeperModels;
-
-namespace KeeperInfrastructure;
+﻿namespace KeeperInfrastructure;
 
 public static class TransactionsMapper
 {

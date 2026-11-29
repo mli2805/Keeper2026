@@ -1,29 +1,4 @@
-﻿using KeeperDomain;
-using KeeperModels;
-
-namespace KeeperInfrastructure;
-
-public static class AccountMapperTxtModels
-{
-    public static AccountItemModel ToModel(this Account account)
-    {
-        return new AccountItemModel(account.Id, account.Name, null)
-        {
-            ChildNumber = account.ChildNumber,
-            Id = account.Id,
-            IsFolder = account.IsFolder,
-            IsExpanded = account.IsExpanded,
-            AssociatedIncomeId = account.AssociatedIncomeId,
-            AssociatedExpenseId = account.AssociatedExpenseId,
-            AssociatedExternalId = account.AssociatedExternalId,
-            AssociatedTagId = account.AssociatedTagId,
-            MCC = account.MCC,
-            ShortName = account.ShortName,
-            ButtonName = account.ButtonName,
-            Comment = account.Comment,
-        };
-    }
-}
+﻿namespace KeeperInfrastructure;
 
 public static class AccountMapperEfModels
 {
@@ -45,6 +20,24 @@ public static class AccountMapperEfModels
             ShortName = accountModel.ShortName,
             ButtonName = accountModel.ButtonName,
             Comment = accountModel.Comment,
+        };
+    }
+
+    public static AccountItemModel ToModel(this AccountEf accountEf, AccountItemModel? parent = null)
+    {
+        return new AccountItemModel(accountEf.Id, accountEf.Name, parent)
+        {
+            ChildNumber = accountEf.ChildNumber,
+            IsFolder = accountEf.IsFolder,
+            IsExpanded = accountEf.IsExpanded,
+            AssociatedIncomeId = accountEf.AssociatedIncomeId,
+            AssociatedExpenseId = accountEf.AssociatedExpenseId,
+            AssociatedExternalId = accountEf.AssociatedExternalId,
+            AssociatedTagId = accountEf.AssociatedTagId,
+            MCC = accountEf.MCC ?? 0,
+            ShortName = accountEf.ShortName,
+            ButtonName = accountEf.ButtonName,
+            Comment = accountEf.Comment
         };
     }
 

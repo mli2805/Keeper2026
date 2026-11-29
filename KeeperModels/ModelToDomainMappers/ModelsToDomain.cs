@@ -2,43 +2,7 @@
 
 public static class ModelsToDomain
 {
-    public static Account FromModel(this AccountItemModel model)
-    {
-        return new Account()
-        {
-            Id = model.Id,
-            ParentId = model.Parent?.Id ?? 0,
-            ChildNumber = model.ChildNumber,
-            Name = model.Name,
-            IsFolder = model.IsFolder,
-            IsExpanded = model.IsExpanded,
-            AssociatedIncomeId = model.AssociatedIncomeId,
-            AssociatedExpenseId = model.AssociatedExpenseId,
-            AssociatedExternalId = model.AssociatedExternalId,
-            AssociatedTagId = model.AssociatedTagId,
-            MCC = model.MCC,
-            ShortName = model.ShortName,
-            ButtonName = model.ButtonName,
-            Comment = model.Comment,
-        };
-    }
-
-    public static BankAccount FromModel(this BankAccountModel bankAccountModel)
-    {
-        return new BankAccount()
-        {
-            Id = bankAccountModel.Id,
-            BankId = bankAccountModel.BankId,
-            MainCurrency = bankAccountModel.MainCurrency,
-            DepositOfferId = bankAccountModel.DepositOfferId,   
-            AgreementNumber = bankAccountModel.AgreementNumber,
-            ReplenishDetails = bankAccountModel.ReplenishDetails,
-            StartDate = bankAccountModel.StartDate,
-            FinishDate = bankAccountModel.FinishDate,
-            IsMine = bankAccountModel.IsMine,
-        };
-    }
-
+    
     private static Duration FromModel(this DurationModel durationModel)
     {
         return durationModel.IsPerpetual ? new Duration() : new Duration(durationModel.Value, durationModel.Scale);

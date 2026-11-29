@@ -1,5 +1,4 @@
-﻿using KeeperDomain;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace KeeperInfrastructure;
 

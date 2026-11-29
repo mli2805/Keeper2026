@@ -1,5 +1,4 @@
-﻿using KeeperModels;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace KeeperInfrastructure;

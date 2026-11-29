@@ -104,8 +104,7 @@ public class AccountTreeViewModel(KeeperDataModel keeperDataModel, IWindowManage
     // дергаем из код бехайнда дерева при окончании DragAndDrop
     public async Task SaveDragAndDrops()
     {
-        var accounts = KeeperDataModel.FlattenAccountTree();
-        await accountRepository.UpdateTree(accounts);
+        await accountRepository.UpdateTree(KeeperDataModel.FlattenAccountTree());
     }
 
     public async Task EnrollDepositInterest()
