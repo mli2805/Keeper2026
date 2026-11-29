@@ -1,5 +1,4 @@
-﻿namespace KeeperDomain;
-
+﻿namespace KeeperModels;
 
 public class NbRbRates
 {
