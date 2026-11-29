@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="DomainModels\Investments\" />
+    <Folder Include="DomainModels\BankDepositOffer\" />
   </ItemGroup>
 
 </Project>

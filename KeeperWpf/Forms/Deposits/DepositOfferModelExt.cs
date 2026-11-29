@@ -15,7 +15,7 @@ public static class DepositOfferModelExt
             conditions = currentConditions;
         }
 
-        rateFormula = depositOfferModel.RateType != RateType.Linked ? "" : conditions.RateFormula;
+        rateFormula = depositOfferModel.RateType != DepositRateType.Linked ? "" : conditions.RateFormula;
         return conditions.RateLines.Last().Rate;
     }
 }

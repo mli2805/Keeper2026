@@ -8,7 +8,7 @@ public class DepositOfferEf
     public int Id { get; set; }
     [MaxLength(100)] public string Title { get; set; } = null!;
     public bool IsNotRevocable { get; set; }
-    public RateType RateType { get; set; }
+    public DepositRateType RateType { get; set; }
     public bool IsAddLimited { get; set; }
     public int AddLimitInDays { get; set; }
 

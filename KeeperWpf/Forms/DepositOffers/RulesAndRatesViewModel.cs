@@ -52,13 +52,13 @@ public class RulesAndRatesViewModel(KeeperDataModel dataModel, IWindowManager wi
 
     public string SaveFormulaAs => Conditions.RateFormula;
 
-    public void Initialize(string title, DepoCondsModel conditions, RateType rateType)
+    public void Initialize(string title, DepoCondsModel conditions, DepositRateType rateType)
     {
         _title = title;
         Conditions = conditions;
 
-        FormulaVisibility = rateType == RateType.Linked ? Visibility.Visible : Visibility.Collapsed;
-        if (rateType == RateType.Linked)
+        FormulaVisibility = rateType == DepositRateType.Linked ? Visibility.Visible : Visibility.Collapsed;
+        if (rateType == DepositRateType.Linked)
         {
             if (Conditions.RateFormula == null) Conditions.RateFormula = "СР * -1";
             RateFormula.TryParse(conditions.RateFormula, out string op, out double k);
@@ -69,7 +69,7 @@ public class RulesAndRatesViewModel(KeeperDataModel dataModel, IWindowManager wi
         Rows = [.. conditions.RateLines];
         if (Rows.Count == 0)
             Rows.Add(CreateRateLine(
-                rateType == RateType.Linked ? (decimal)RateFormula.Calculate(Conditions.RateFormula, 1) : 0));
+                rateType == DepositRateType.Linked ? (decimal)RateFormula.Calculate(Conditions.RateFormula, 1) : 0));
     }
 
     private static DepositRateLine CreateRateLine(decimal rate)

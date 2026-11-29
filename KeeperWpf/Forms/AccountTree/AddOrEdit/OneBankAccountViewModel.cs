@@ -78,9 +78,9 @@ public class OneBankAccountViewModel(KeeperDataModel dataModel, AccountRepositor
 
         return SelectedDepositOffer.RateType switch
         {
-            RateType.Fixed => $"{currentRate}% (фиксированная)",
-            RateType.Linked => $"{currentRate}% ({rateFormula})",
-            RateType.Floating => $"{currentRate}% (плавающая)",
+            DepositRateType.Fixed => $"{currentRate}% (фиксированная)",
+            DepositRateType.Linked => $"{currentRate}% ({rateFormula})",
+            DepositRateType.Floating => $"{currentRate}% (плавающая)",
             _ => throw new ArgumentOutOfRangeException()
         };
     }

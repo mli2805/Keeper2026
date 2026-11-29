@@ -1,4 +1,4 @@
-﻿namespace KeeperDomain;
+﻿namespace KeeperModels;
 
 
 [StoreEnumAsString]

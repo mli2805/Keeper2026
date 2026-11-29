@@ -39,45 +39,6 @@ public static class ModelsToDomain
         };
     }
 
-    public static DepositOffer FromModel(this DepositOfferModel depositOfferModel)
-    {
-        return new DepositOffer()
-        {
-            Id = depositOfferModel.Id,
-            BankId = depositOfferModel.Bank.Id,
-            Title = depositOfferModel.Title,
-            IsNotRevocable = depositOfferModel.IsNotRevocable,
-            RateType = depositOfferModel.RateType,
-            IsAddLimited = depositOfferModel.IsAddLimited,
-            AddLimitInDays = depositOfferModel.AddLimitInDays,
-            MainCurrency = depositOfferModel.MainCurrency,
-            DepositTerm = depositOfferModel.DepositTerm.FromModel(),
-            Comment = depositOfferModel.Comment,
-        };
-    }
-
-    public static DepositConditions FromModel(this DepoCondsModel depoCondsModel)
-    {
-        return new DepositConditions()
-        {
-            Id = depoCondsModel.Id,
-            DepositOfferId = depoCondsModel.DepositOfferId,
-            DateFrom = depoCondsModel.DateFrom,
-            RateFormula = depoCondsModel.RateFormula,
-            IsFactDays = depoCondsModel.IsFactDays,
-            EveryStartDay = depoCondsModel.EveryStartDay,
-            EveryFirstDayOfMonth = depoCondsModel.EveryFirstDayOfMonth,
-            EveryLastDayOfMonth = depoCondsModel.EveryLastDayOfMonth,
-            EveryNDays = depoCondsModel.EveryNDays,
-            NDays = depoCondsModel.NDays,
-            IsCapitalized = depoCondsModel.IsCapitalized,
-
-            HasAdditionalPercent = depoCondsModel.HasAdditionalPercent,
-            AdditionalPercent = depoCondsModel.AdditionalPercent,
-            Comment = depoCondsModel.Comment,
-        };
-    }
-
     private static Duration FromModel(this DurationModel durationModel)
     {
         return durationModel.IsPerpetual ? new Duration() : new Duration(durationModel.Value, durationModel.Scale);

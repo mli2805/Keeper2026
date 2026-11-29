@@ -11,8 +11,8 @@ public class DepositOfferModel : PropertyChangedBase
     public bool IsNotRevocable { get; set; }
     public string NotRevocableStr => IsNotRevocable ? "безотзыв" : "отзывной";
 
-    private RateType _rateType;
-    public RateType RateType
+    private DepositRateType _rateType;
+    public DepositRateType RateType
     {
         get => _rateType;
         set

@@ -7,7 +7,7 @@ public static class RefinancingRatesExt
     public static void UpdateDepoRatesLinkedToCp(this KeeperDataModel keeperDataModel)
     {
         foreach (var depositOfferModel in 
-                 keeperDataModel.DepositOffers.Where(o => o.RateType == RateType.Linked))
+                 keeperDataModel.DepositOffers.Where(o => o.RateType == DepositRateType.Linked))
         {
             // русские буквы СР
             foreach (var conditions in 

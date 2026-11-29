@@ -12,11 +12,11 @@ public class DepositVm
 
     public CurrencyCode MainCurrency { get; set; }
 
-    public RateType RateType { get; set; }
+    public DepositRateType RateType { get; set; }
     public string RateFormula { get; set; } = string.Empty;
 
     public string RateTypeStr =>
-        RateType == RateType.Fixed ? "фикс" : RateType == RateType.Floating ? "плав" : RateFormula;
+        RateType == DepositRateType.Fixed ? "фикс" : RateType == DepositRateType.Floating ? "плав" : RateFormula;
 
     public decimal Rate { get; set; }
     public string AdditionsStr { get; set; } = null!;

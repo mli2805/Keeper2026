@@ -18,7 +18,7 @@ public class OneBankOfferViewModel(KeeperDataModel keeperDataModel, IWindowManag
     public string SelectedBankName { get; set; } = null!;
 
     public List<CurrencyCode> Currencies { get; set; } = null!;
-    public List<RateType> RateTypes { get; set; } = null!;
+    public List<DepositRateType> RateTypes { get; set; } = null!;
     public List<Durations> Durations { get; set; } = null!;
     public DepositOfferModel ModelInWork { get; set; } = null!;
 
@@ -37,7 +37,7 @@ public class OneBankOfferViewModel(KeeperDataModel keeperDataModel, IWindowManag
         BankNames = Banks.Select(b => b.Name).ToList();
         SelectedBankName = BankNames.First(n => n == model.Bank.Name);
         Currencies = Enum.GetValues<CurrencyCode>().ToList();
-        RateTypes = Enum.GetValues<RateType>().ToList();
+        RateTypes = Enum.GetValues<DepositRateType>().ToList();
         Durations = Enum.GetValues<Durations>().ToList();
         ModelInWork = model;
         ConditionDates = OrderedConditions.Select(c => c.DateFrom.ToString(_dateTemplate)).ToList();
