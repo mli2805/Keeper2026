@@ -2,29 +2,6 @@
 
 public static class ModelsToDomain
 {
-    public static Transaction FromModel(this TransactionModel transactionModel)
-    {
-        return new Transaction()
-        {
-            Id = transactionModel.Id,
-            Timestamp = transactionModel.Timestamp,
-            Receipt = transactionModel.Receipt,
-            Operation = transactionModel.Operation,
-            PaymentWay = transactionModel.PaymentWay,
-            MyAccount = transactionModel.MyAccount.Id,
-            MySecondAccount = transactionModel.MySecondAccount?.Id ?? -1,
-            Counterparty = transactionModel.Counterparty?.Id ?? -1,
-            MCC = transactionModel.MCC,
-            Category = transactionModel.Category?.Id ?? -1,
-            Amount = transactionModel.Amount,
-            AmountInReturn = transactionModel.AmountInReturn,
-            Currency = transactionModel.Currency,
-            CurrencyInReturn = transactionModel.CurrencyInReturn,
-            Tags = string.Join(" | ", transactionModel.Tags.Select(t => t.Id)),
-            Comment = transactionModel.Comment,
-        };
-    }
-
     public static Account FromModel(this AccountItemModel model)
     {
         return new Account()
@@ -153,19 +130,6 @@ public static class ModelsToDomain
         };
     }
 
-
-    public static Fuelling FromModel(this FuellingModel fuellingModel)
-    {
-        return new Fuelling()
-        {
-            Id = fuellingModel.Id,
-            TransactionId = fuellingModel.Transaction.Id,
-            CarAccountId = fuellingModel.CarAccountId,
-            Volume = fuellingModel.Volume,
-            FuelType = fuellingModel.FuelType,
-        };
-    }
-
     public static UtilityMeters FromModel(this UtilityMetersModel model)
     {
         return new UtilityMeters
@@ -270,21 +234,6 @@ public static class ModelsToDomain
         };
     }
 
-    public static TodoTask FromModel(this TodoTaskModel model)
-    {
-        model.NormalizeCompletion(DateOnly.FromDateTime(DateTime.Now));
-
-        return new TodoTask()
-        {
-            Id = model.Id,
-            Title = model.Title,
-            CreatedAt = model.CreatedAt,
-            CompletedAt = model.CompletedAt,
-            Importance = model.Importance,
-            Category = model.Category,
-        };
-    }
-
     public static BankAccountMemo FromModel(this BankAccountMemoModel model)
     {
         return new BankAccountMemo
@@ -307,17 +256,6 @@ public static class ModelsToDomain
             TriggerDate = model.TriggerDate,
             Every = model.Every,
             Memo = model.Memo
-        };
-    }
-
-    public static TodoSubtask FromModel(this TodoSubtaskModel model)
-    {
-        return new TodoSubtask()
-        {
-            Id = model.Id,
-            TodoTaskId = model.TodoTaskId,
-            Title = model.Title,
-            IsCompleted = model.IsCompleted,
         };
     }
 

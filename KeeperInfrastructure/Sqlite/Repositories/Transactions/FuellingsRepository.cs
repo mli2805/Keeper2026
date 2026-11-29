@@ -11,26 +11,24 @@ public class FuellingsRepository(IDbContextFactory<KeeperDbContext> factory)
     {
         using var keeperDbContext = factory.CreateDbContext();
         var result = new List<FuellingModel>();
-        var fuellings = keeperDbContext.Fuellings.Select(f => f.FromEf()).ToList();
-        foreach (var fuelling in fuellings)
-        {
-            var tr = dataModel.Transactions[fuelling.TransactionId];
 
+        List<FuellingEf> fuellingEfs = keeperDbContext.Fuellings.ToList();
+        foreach (var fuellingEf in fuellingEfs)
+        {
+            var tr = dataModel.Transactions[fuellingEf.TransactionId];
             var fuellingModel = new FuellingModel()
             {
-                Id = fuelling.Id,
+                Id = fuellingEf.Id,
                 Timestamp = tr.Timestamp,
                 Transaction = tr,
-                CarAccountId = fuelling.CarAccountId,
+                CarAccountId = fuellingEf.CarAccountId,
                 Amount = tr.Amount,
                 Currency = tr.Currency,
-                Volume = fuelling.Volume,
-                FuelType = fuelling.FuelType,
+                Volume = fuellingEf.Volume,
+                FuelType = fuellingEf.FuelType,
                 Comment = tr.Comment,
-
             };
-
-            var oneLitrePrice = Math.Abs(fuelling.Volume) < 0.01 ? 0 : tr.Amount / (decimal)fuelling.Volume;
+            var oneLitrePrice = Math.Abs(fuellingEf.Volume) < 0.01 ? 0 : tr.Amount / (decimal)fuellingEf.Volume;
             switch (tr.Currency)
             {
                 case CurrencyCode.BYR:
@@ -58,7 +56,6 @@ public class FuellingsRepository(IDbContextFactory<KeeperDbContext> factory)
             }
             result.Add(fuellingModel);
         }
-
         return result;
     }
 

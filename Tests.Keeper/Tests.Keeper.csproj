@@ -21,8 +21,4 @@
     <ProjectReference Include="..\KeeperWpf\KeeperWpf.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="JsonFiles\" />
-  </ItemGroup>
-
 </Project>
