@@ -10,7 +10,7 @@ public sealed record BillFooter(DateTime Period, decimal? TotalAccrued = null,
 
 public sealed record BillMonthDocument(int Version, DateTime Period,
     IReadOnlyList<ParsedBillRow> Rows, BillFooter Footer, string SourceFile = "",
-    UtilityMeters? UtilityMeters = null, string Address = "", string AccountNumber = "");
+    UtilityMetersModel? UtilityMeters = null, string Address = "", string AccountNumber = "");
 
 public abstract class BillEditableFields : PropertyChangedBase
 {

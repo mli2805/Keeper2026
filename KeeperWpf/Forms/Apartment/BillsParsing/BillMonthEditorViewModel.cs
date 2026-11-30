@@ -101,7 +101,7 @@ public sealed class BillMonthEditorViewModel : PropertyChangedBase
     public BindableCollection<BillEditableRow>? Rows => SelectedPeriod is { } period ? _states[period].Rows : null;
     public ICollectionView? SortedRows => SelectedPeriod is { } period ? _states[period].View : null;
     public BillEditableFooter? Footer => SelectedPeriod is { } period ? _states[period].Footer : null;
-    public UtilityMeters? UtilityMeters => SelectedPeriod is { } period ? _states[period].UtilityMeters : null;
+    public UtilityMetersModel? UtilityMeters => SelectedPeriod is { } period ? _states[period].UtilityMeters : null;
     public BillEditableRow? SelectedRow
     {
         get => _selectedRow;
@@ -547,7 +547,7 @@ public sealed class BillMonthEditorViewModel : PropertyChangedBase
         public BindableCollection<BillEditableRow> Rows { get; } = new();
         public ListCollectionView View { get; }
         public BillEditableFooter Footer { get; set; } = new();
-        public UtilityMeters UtilityMeters { get; set; } = new();
+        public UtilityMetersModel UtilityMeters { get; set; } = new();
         public bool Dirty { get; set; }
         public string SourceFile { get; set; } = string.Empty;
         public string Address { get; set; } = string.Empty;

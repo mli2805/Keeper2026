@@ -46,6 +46,22 @@ public class UtilityMeterModel : PropertyChangedBase
         }
     }
 
+
+    private double _amount;
+    public double Amount
+    {
+        get { return _amount; }
+        set
+        {
+            if (_amount != value)
+            {
+                _amount = value;
+                NotifyOfPropertyChange(() => Amount);
+            }
+        }
+    }
+
+
     private double _tariff;
     public double Tariff
     {

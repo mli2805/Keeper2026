@@ -84,31 +84,6 @@ public static class OthersMapper
         };
     }
 
-    public static UtilityMetersEf ToEf(this UtilityMeters domain)
-    {
-        return new UtilityMetersEf
-        {
-            Id = domain.Id,
-            ReadingsDate = domain.ReadingsDate,
-            ColdWaterFrom = domain.ColdWater.From,
-            ColdWaterTo = domain.ColdWater.To,
-            ColdWaterVolume = domain.ColdWater.Volume,
-            ColdWaterTariff = domain.ColdWater.Tariff,
-            HotWaterFrom = domain.HotWater.From,
-            HotWaterTo = domain.HotWater.To,
-            HotWaterVolume = domain.HotWater.Volume,
-            HotWaterTariff = domain.HotWater.Tariff,
-            ElectricityFrom = domain.Electricity.From,
-            ElectricityTo = domain.Electricity.To,
-            ElectricityVolume = domain.Electricity.Volume,
-            ElectricityTariff = domain.Electricity.Tariff,
-            GasFrom = domain.Gas.From,
-            GasTo = domain.Gas.To,
-            GasVolume = domain.Gas.Volume,
-            GasTariff = domain.Gas.Tariff
-        };
-    }
-
     public static UtilityMetersEf ToEf(this UtilityMetersModel model)
     {
         return new UtilityMetersEf
@@ -118,44 +93,23 @@ public static class OthersMapper
             ColdWaterFrom = model.ColdWater.From,
             ColdWaterTo = model.ColdWater.To,
             ColdWaterVolume = model.ColdWater.Volume,
+            ColdWaterAmount = model.ColdWater.Amount,
             ColdWaterTariff = model.ColdWater.Tariff,
             HotWaterFrom = model.HotWater.From,
             HotWaterTo = model.HotWater.To,
             HotWaterVolume = model.HotWater.Volume,
+            HotWaterAmount = model.HotWater.Amount,
             HotWaterTariff = model.HotWater.Tariff,
             ElectricityFrom = model.Electricity.From,
             ElectricityTo = model.Electricity.To,
             ElectricityVolume = model.Electricity.Volume,
+            ElectricityAmount = model.Electricity.Amount,
             ElectricityTariff = model.Electricity.Tariff,
             GasFrom = model.Gas.From,
             GasTo = model.Gas.To,
             GasVolume = model.Gas.Volume,
+            GasAmount = model.Gas.Amount,
             GasTariff = model.Gas.Tariff
-        };
-    }
-
-    public static UtilityMeters FromEf(this UtilityMetersEf ef)
-    {
-        return new UtilityMeters
-        {
-            Id = ef.Id,
-            ReadingsDate = ef.ReadingsDate,
-            ColdWater = new UtilityMeter 
-            { 
-                From = ef.ColdWaterFrom, To = ef.ColdWaterTo, Volume = ef.ColdWaterVolume, Tariff = ef.ColdWaterTariff
-            },
-            HotWater = new UtilityMeter 
-            { 
-                From = ef.HotWaterFrom, To = ef.HotWaterTo, Volume = ef.HotWaterVolume, Tariff = ef.HotWaterTariff
-            },
-            Electricity = new UtilityMeter 
-            { 
-                From = ef.ElectricityFrom, To = ef.ElectricityTo, Volume = ef.ElectricityVolume, Tariff = ef.ElectricityTariff
-            },
-            Gas = new UtilityMeter 
-            { 
-                From = ef.GasFrom, To = ef.GasTo, Volume = ef.GasVolume, Tariff = ef.GasTariff
-            }
         };
     }
 
@@ -167,19 +121,35 @@ public static class OthersMapper
             ReadingsDate = ef.ReadingsDate.ToDateTime(TimeOnly.MinValue),
             ColdWater = new UtilityMeterModel
             {
-                From = ef.ColdWaterFrom, To = ef.ColdWaterTo, Volume = ef.ColdWaterVolume, Tariff = ef.ColdWaterTariff
+                From = ef.ColdWaterFrom,
+                To = ef.ColdWaterTo,
+                Volume = ef.ColdWaterVolume,
+                Amount = ef.ColdWaterAmount,
+                Tariff = ef.ColdWaterTariff
             },
             HotWater = new UtilityMeterModel
             {
-                From = ef.HotWaterFrom, To = ef.HotWaterTo, Volume = ef.HotWaterVolume, Tariff = ef.HotWaterTariff
+                From = ef.HotWaterFrom,
+                To = ef.HotWaterTo,
+                Volume = ef.HotWaterVolume,
+                Amount = ef.HotWaterAmount,
+                Tariff = ef.HotWaterTariff
             },
             Electricity = new UtilityMeterModel
             {
-                From = ef.ElectricityFrom, To = ef.ElectricityTo, Volume = ef.ElectricityVolume, Tariff = ef.ElectricityTariff
+                From = ef.ElectricityFrom,
+                To = ef.ElectricityTo,
+                Volume = ef.ElectricityVolume,
+                Amount = ef.ElectricityAmount,
+                Tariff = ef.ElectricityTariff
             },
             Gas = new UtilityMeterModel
             {
-                From = ef.GasFrom, To = ef.GasTo, Volume = ef.GasVolume, Tariff = ef.GasTariff
+                From = ef.GasFrom,
+                To = ef.GasTo,
+                Volume = ef.GasVolume,
+                Amount = ef.GasAmount,
+                Tariff = ef.GasTariff
             }
         };
     }

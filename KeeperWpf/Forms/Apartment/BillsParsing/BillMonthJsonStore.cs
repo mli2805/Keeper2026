@@ -27,13 +27,13 @@ public sealed class BillMonthJsonStore
 
     public string GetSourceFile(DateTime period) => period.ToString("yyyyMM", CultureInfo.InvariantCulture) + _sourceExtension;
 
-    public static UtilityMeters GetUtilityMeters(BillMonthDocument document)
+    public static UtilityMetersModel GetUtilityMeters(BillMonthDocument document)
     {
         if (document.UtilityMeters is { } existing) return existing;
         return TryCalculateWaterMeters(document, out var meters) ? meters : CreateUtilityMeters(document.Period);
     }
 
-    public static bool TryCalculateWaterMeters(BillMonthDocument document, out UtilityMeters meters)
+    public static bool TryCalculateWaterMeters(BillMonthDocument document, out UtilityMetersModel meters)
     {
         meters = document.UtilityMeters ?? CreateUtilityMeters(document.Period);
         var heating = document.Rows.Select(row => Regex.Match(row.ServiceName,
@@ -53,9 +53,9 @@ public sealed class BillMonthJsonStore
         return true;
     }
 
-    private static UtilityMeters CreateUtilityMeters(DateTime period) => new()
+    private static UtilityMetersModel CreateUtilityMeters(DateTime period) => new()
     {
-        ReadingsDate = DateOnly.FromDateTime(period.AddMonths(-1)).AddDays(20)
+        ReadingsDate = (period.AddMonths(-1)).AddDays(20)
     };
 
     public async Task SaveAsync(BillMonthDocument document)
