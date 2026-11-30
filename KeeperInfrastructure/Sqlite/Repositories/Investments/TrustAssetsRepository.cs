@@ -35,11 +35,4 @@ public class TrustAssetsRepository(IDbContextFactory<KeeperDbContext> factory)
         }
         return result;
     }
-
-    public List<TrustAsset> GetAllTrustAssets()
-    {
-        using var keeperDbContext = factory.CreateDbContext();
-        var result = keeperDbContext.TrustAssets.Select(ta => ta.FromEf()).ToList();
-        return result;
-    }
 }

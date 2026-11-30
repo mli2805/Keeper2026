@@ -49,6 +49,62 @@ public class DurationModel : PropertyChangedBase
         }
     }
 
+    public string ToRussianString(bool isDuration = true)
+    {
+        if (IsPerpetual)
+        {
+            return isDuration ? "Бессрочно" : "Однократно";
+        }
+        else
+        {
+            string scaleStr = Scale switch
+            {
+                Durations.Years => Value.YearsNumber(),
+                Durations.Months => Value.MonthsNumber(),
+                Durations.Days => Value.DaysNumber(),
+                Durations.Hours => Value.HoursNumber(),
+                Durations.Minutes => Value.MinutesNumber(),
+                Durations.Seconds => Value.SecondsNumber(),
+                _ => Scale.ToString()
+            };
+            return $"{Value} {scaleStr}";
+        }
+    }
+
+    // Duration or Repetition
+    public string Dump(bool isDuration = true)
+    {
+        if (IsPerpetual)
+        {
+            return isDuration ? "Perpetual" : "Once";
+        }
+        else
+        {
+            return Value + "-" + Scale;
+        }
+    }
+
+    public DurationModel FromString(string s)
+    {
+        if (string.IsNullOrEmpty(s))
+        {
+            return new DurationModel();
+        }
+
+        if (s.Equals("Perpetual", StringComparison.OrdinalIgnoreCase) || s.Equals("Once", StringComparison.OrdinalIgnoreCase))
+        {
+            IsPerpetual = true;
+            return this;
+        }
+
+        var ss = s.Split(new[] { '-' }, StringSplitOptions.RemoveEmptyEntries);
+        IsPerpetual = false;
+        Value = int.Parse(ss[0]);
+        Scale = (Durations)Enum.Parse(typeof(Durations), ss[1]);
+        return this;
+    }
+
+
     public DateTime AddTo(DateTime start)
     {
         if (IsPerpetual) return DateTime.MaxValue;

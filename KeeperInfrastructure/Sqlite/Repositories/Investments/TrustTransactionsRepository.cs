@@ -35,11 +35,4 @@ public class TrustTransactionsRepository(IDbContextFactory<KeeperDbContext> fact
         }
         return result;
     }
-
-    public List<TrustTransaction> GetAllTrustTransactions()
-    {
-        using var keeperDbContext = factory.CreateDbContext();
-        var result = keeperDbContext.TrustTransactions.Select(tt => tt.FromEf()).ToList();
-        return result;
-    }
 }

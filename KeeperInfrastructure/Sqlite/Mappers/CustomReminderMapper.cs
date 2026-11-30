@@ -1,6 +1,4 @@
-﻿
-
-namespace KeeperInfrastructure;
+﻿namespace KeeperInfrastructure;
 
 public static class CustomReminderMapper
 {
@@ -24,7 +22,7 @@ public static class CustomReminderMapper
         {
             Id = ef.Id,
             TriggerDate = ef.TriggerDate,
-            Every = new Duration().FromString(ef.Every),
+            Every = new DurationModel().FromString(ef.Every),
             Memo = ef.Memo
         };
     }

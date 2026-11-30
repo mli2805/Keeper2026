@@ -5,7 +5,7 @@ public class CustomReminderModel
     public int Id { get; set; }
 
     public DateTime TriggerDate { get; set; } = DateTime.Now.Date; // когда сработает напоминание (подсветится колокольчик)
-    public Duration Every { get; set; } = new Duration(1, Durations.Years); // сколько добавить к дате сработки, если не одноразовое напоминание
+    public DurationModel Every { get; set; } = new DurationModel(1, Durations.Years); // сколько добавить к дате сработки, если не одноразовое напоминание
 
     public string Memo { get; set; } = string.Empty;
 
