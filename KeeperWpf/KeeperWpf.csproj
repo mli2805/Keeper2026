@@ -93,7 +93,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\KeeperInfrastructure\KeeperInfrastructure.csproj" />
-	  <ProjectReference Include="..\KeeperModels\KeeperModels.csproj" />
+	  <ProjectReference Include="..\KeeperDataModels\KeeperDataModels.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

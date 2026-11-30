@@ -1,0 +1,75 @@
+﻿namespace KeeperDataModels;
+
+public static class ModelsToDomain
+{
+    
+    private static Duration FromModel(this DurationModel durationModel)
+    {
+        return durationModel.IsPerpetual ? new Duration() : new Duration(durationModel.Value, durationModel.Scale);
+    }
+
+    public static UtilityMeters FromModel(this UtilityMetersModel model)
+    {
+        return new UtilityMeters
+        {
+            Id = model.Id,
+            ReadingsDate = DateOnly.FromDateTime(model.ReadingsDate),
+            ColdWater = model.ColdWater.FromModel(),
+            HotWater = model.HotWater.FromModel(),
+            Electricity = model.Electricity.FromModel(),
+            Gas = model.Gas.FromModel(),
+        };
+    }
+
+    private static UtilityMeter FromModel(this UtilityMeterModel model)
+    {
+        return new UtilityMeter
+        {
+            From = model.From,
+            To = model.To,
+            Volume = model.Volume,
+            Tariff = model.Tariff,
+        };
+    }
+
+    public static TrustAsset FromModel(this TrustAssetModel asset)
+    {
+        return new TrustAsset()
+        {
+            Id = asset.Id,
+            TrustAccountId = asset.TrustAccount.Id,
+            Ticker = asset.Ticker,
+            Title = asset.Title,
+            StockMarket = asset.StockMarket,
+            AssetType = asset.AssetType,
+            Nominal = asset.Nominal,
+            BondCouponPeriod = asset.BondCouponPeriod.FromModel(),
+            CouponRate = asset.CouponRate,
+            PreviousCouponDate = asset.PreviousCouponDate,
+            BondExpirationDate = asset.BondExpirationDate,
+            Comment = asset.Comment,
+        };
+    }
+
+    public static TrustTransaction FromModel(this TrustTranModel transaction)
+    {
+        return new TrustTransaction()
+        {
+            Id = transaction.Id,
+            InvestOperationType = transaction.InvestOperationType,
+            Timestamp = transaction.Timestamp,
+            AccountId = transaction.AccountItemModel?.Id ?? 0,
+            TrustAccountId = transaction.TrustAccount.Id,
+            CurrencyAmount = transaction.CurrencyAmount,
+            CouponAmount = transaction.CouponAmount,
+            Currency = transaction.Currency,
+            AssetAmount = transaction.AssetAmount,
+            AssetId = transaction.Asset.Id,
+            PurchaseFee = transaction.BuySellFee,
+            PurchaseFeeCurrency = transaction.BuySellFeeCurrency,
+            FeePaymentOperationId = transaction.FeePaymentOperationId,
+            Comment = transaction.Comment,
+        };
+    }
+
+}

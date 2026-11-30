@@ -1,0 +1,16 @@
+﻿using System.Windows.Media;
+
+namespace KeeperDataModels;
+
+public static class OperationTypeExtensions
+{
+    public static Brush FontColor(this OperationType operationType)
+    {
+        if (operationType == OperationType.Доход) return Brushes.Blue;
+        if (operationType == OperationType.Расход) return Brushes.Red;
+        if (operationType == OperationType.Перенос) return Brushes.Black;
+        if (operationType == OperationType.Обмен) return Brushes.Green;
+        return Brushes.Gray;
+    }
+
+}

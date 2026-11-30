@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:keeperWpf="clr-namespace:KeeperWpf"
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
-        xmlns:keeperModels="clr-namespace:KeeperModels;assembly=KeeperModels"
+        xmlns:keeperModels="clr-namespace:KeeperDataModels;assembly=KeeperDataModels"
         SizeToContent="WidthAndHeight" WindowStartupLocation="CenterOwner"
         mc:Ignorable="d" 
         d:DataContext="{d:DesignInstance keeperWpf:OneInvestTranViewModel}">

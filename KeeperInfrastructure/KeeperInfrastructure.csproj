@@ -15,7 +15,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\KeeperModels\KeeperModels.csproj" />
+		<ProjectReference Include="..\KeeperDataModels\KeeperDataModels.csproj" />
 	</ItemGroup>
 
 </Project>

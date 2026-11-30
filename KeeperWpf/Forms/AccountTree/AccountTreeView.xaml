@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:cal="http://www.caliburnproject.org"
-             xmlns:keeperModels="clr-namespace:KeeperModels;assembly=KeeperModels"
+             xmlns:keeperModels="clr-namespace:KeeperDataModels;assembly=KeeperDataModels"
              xmlns:keeperWpf="clr-namespace:KeeperWpf"
              mc:Ignorable="d" 
              d:DataContext="{d:DesignData AccountTreeViewModel}"

@@ -1,6 +1,6 @@
 ﻿using Caliburn.Micro;
 using KeeperInfrastructure;
-using KeeperModels;
+using KeeperDataModels;
 using KeeperWpf;
 using Moq;
 

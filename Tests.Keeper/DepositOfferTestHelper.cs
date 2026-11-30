@@ -1,5 +1,5 @@
 ﻿
-using KeeperModels;
+using KeeperDataModels;
 
 namespace Tests.Keeper;
 

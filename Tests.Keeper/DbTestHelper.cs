@@ -1,5 +1,5 @@
 ﻿using KeeperInfrastructure;
-using KeeperModels;
+using KeeperDataModels;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 

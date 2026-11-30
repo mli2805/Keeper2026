@@ -1,1 +1,1 @@
-﻿global using KeeperModels;
+﻿global using KeeperDataModels;

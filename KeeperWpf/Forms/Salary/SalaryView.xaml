@@ -6,7 +6,7 @@
         xmlns:keeperWpf="clr-namespace:KeeperWpf"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:oxy="http://oxyplot.org/wpf"
-        xmlns:keeperModels="clr-namespace:KeeperModels;assembly=KeeperModels"
+        xmlns:keeperModels="clr-namespace:KeeperDataModels;assembly=KeeperDataModels"
         xmlns:cal="http://www.caliburnproject.org"
         Height="700" Width="1800" WindowState="Maximized"
         mc:Ignorable="d" d:DataContext="{d:DesignInstance keeperWpf:SalaryViewModel}">

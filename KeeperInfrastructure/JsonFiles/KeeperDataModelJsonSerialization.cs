@@ -88,7 +88,7 @@ internal sealed class KeeperDataModelJsonSerialization
     private void ConfigureContract(JsonTypeInfo typeInfo)
     {
         if (typeInfo.Kind != JsonTypeInfoKind.Object ||
-            (typeInfo.Type.Namespace != "KeeperModels" && typeInfo.Type.Namespace != "KeeperDomain"))
+            (typeInfo.Type.Namespace != "KeeperDataModels" && typeInfo.Type.Namespace != "KeeperDomain"))
             return;
 
         for (var i = typeInfo.Properties.Count - 1; i >= 0; i--)

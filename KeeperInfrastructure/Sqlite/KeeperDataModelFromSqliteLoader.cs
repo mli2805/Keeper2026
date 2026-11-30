@@ -3,7 +3,7 @@
 namespace KeeperInfrastructure;
 
 /// <summary>
-/// Модели с которыми работает WPF приложение находятся в отдельном проекте KeeperModels (wpf class library)
+/// Модели с которыми работает WPF приложение находятся в отдельном проекте KeeperDataModels (wpf class library)
 /// EF entities + DbContext + Repositories в проекте KeeperInfrastructure
 /// Мапперы ToEf/FromEf для сущностей в KeeperDomain (старая программа и бэкап)  
 /// в проекте KeeperInfrastructure/Sqlite/Mappers

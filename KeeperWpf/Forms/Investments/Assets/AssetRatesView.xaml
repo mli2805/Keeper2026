@@ -6,7 +6,7 @@
         xmlns:keeperWpf="clr-namespace:KeeperWpf"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:cal="http://www.caliburnproject.org"
-        xmlns:keeperModels="clr-namespace:KeeperModels;assembly=KeeperModels"
+        xmlns:keeperModels="clr-namespace:KeeperDataModels;assembly=KeeperDataModels"
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
         mc:Ignorable="d"
         Height="450" SizeToContent="Width" WindowStartupLocation="CenterOwner" 
