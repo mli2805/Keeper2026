@@ -38,11 +38,11 @@ public class HouseholdPaymentsFactory(KeeperDataModel dataModel)
             previousPayments.First(t => t.Category != null && t.Category.Id == 279)?.Amount ?? 0m // по прошлому месяцу
             ));
 
-        var el = thisMonthReadings.Electricity;
+        var el = dataModel.MinskElectricity.GetLastOrNew(thisMonthReadings.ReadingsDate);
         decimal elAmountForecast; 
         if (el.Volume == 0) // еще не ввели показания за текущий месяц, тогда берем сумму по прошлому месяцу
         {
-            var elPrev = previousPayments.First(t => t.Category != null && t.Category.Id == 280);
+            var elPrev = previousPayments.FirstOrDefault(t => t.Category != null && t.Category.Id == 280);
             elAmountForecast = elPrev?.Amount ?? 0m;
         }
         else
@@ -62,11 +62,11 @@ public class HouseholdPaymentsFactory(KeeperDataModel dataModel)
             $"{el.To} - {el.From} = {el.Volume} кВт"
             ));
 
-        var gas = thisMonthReadings.Gas;
+        var gas = dataModel.MinskGas.GetLastOrNew(thisMonthReadings.ReadingsDate);
         decimal gasAmountForecast;
         if (gas.Volume == 0) // еще не ввели показания за текущий месяц, тогда берем сумму по прошлому месяцу
         {
-            var gasPrev = previousPayments.First(t => t.Category != null && t.Category.Id == 281);
+            var gasPrev = previousPayments.FirstOrDefault(t => t.Category != null && t.Category.Id == 281);
             gasAmountForecast = gasPrev?.Amount ?? 0m;
         }
         else

@@ -29,12 +29,6 @@ public static class UtilityMetersExt
             monthReadings.ColdWater.To = lastReadings.ColdWater.To;
             monthReadings.HotWater.From = lastReadings.HotWater.To;
             monthReadings.HotWater.To = lastReadings.HotWater.To;
-            monthReadings.Electricity.From = lastReadings.Electricity.To;
-            monthReadings.Electricity.To = lastReadings.Electricity.To;
-            monthReadings.Electricity.Tariff = lastReadings.Electricity.Tariff;
-            monthReadings.Gas.From = lastReadings.Gas.To;
-            monthReadings.Gas.To = lastReadings.Gas.To;
-            monthReadings.Gas.Tariff = lastReadings.Gas.Tariff;
         }
         return monthReadings;
     }

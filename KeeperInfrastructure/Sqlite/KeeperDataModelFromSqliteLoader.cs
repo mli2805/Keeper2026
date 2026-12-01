@@ -25,7 +25,8 @@ public class KeeperDataModelFromSqliteLoader(KeeperDataModel keeperDataModel,
     LargeExpenseThresholdsRepository largeExpenseThresholdsRepository,
     ButtonCollectionsRepository buttonCollectionsRepository, SalaryChangesRepository salaryChangesRepository,
     SalaryPaymentsRepository salaryPaymentsRepository,
-    TodoTaskRepository todoTaskRepository, HouseholdRepository householdRepository)
+    TodoTaskRepository todoTaskRepository, HouseholdRepository householdRepository,
+    UtilityMeterRepository utilityMeterRepository)
 {
     public async Task<bool> GetFullModelFromDb()
     {
@@ -102,5 +103,7 @@ public class KeeperDataModelFromSqliteLoader(KeeperDataModel keeperDataModel,
         keeperDataModel.ButtonCollections = 
             await buttonCollectionsRepository.GetAllButtonCollections(keeperDataModel.AcMoDict);
         keeperDataModel.UtilityMeters = await householdRepository.GetAllUtilityMeters();
+        keeperDataModel.MinskElectricity = await utilityMeterRepository.GetAll(UtilityMeterType.MinskElectricity);
+        keeperDataModel.MinskGas = await utilityMeterRepository.GetAll(UtilityMeterType.MinskGas);
     }
 }

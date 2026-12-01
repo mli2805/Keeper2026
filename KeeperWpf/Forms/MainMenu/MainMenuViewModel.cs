@@ -17,7 +17,8 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
     DepoCurrResultViewModel depoCurrResultViewModel,
     //
     MortgagePaymentsViewModel mortgagePaymentsViewModel, BillsParsingViewModel billsParsingViewModel,
-    UtilityMetersViewModel utilityMetersViewModel, HouseholdTransactionsViewModel householdTransactionsViewModel, 
+    UtilityMetersViewModel utilityMetersViewModel, UtilityMeterPaymentsViewModel utilityMeterPaymentsViewModel,
+    HouseholdTransactionsViewModel householdTransactionsViewModel, 
     CarsViewModel carsViewModel,
     OpenDepositsViewModel openDepositsViewModel, CardsAndAccountsViewModel cardsAndAccountsViewModel,
     // trust:
@@ -255,6 +256,12 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
     }
 
     public async Task ShowUtilityMetersForm()
+    {
+        utilityMeterPaymentsViewModel.Initialize();
+        await windowManager.ShowDialogAsync(utilityMeterPaymentsViewModel);
+    }
+
+    public async Task ShowWaterUtilityMetersForm()
     {
         await windowManager.ShowDialogAsync(utilityMetersViewModel);
     }

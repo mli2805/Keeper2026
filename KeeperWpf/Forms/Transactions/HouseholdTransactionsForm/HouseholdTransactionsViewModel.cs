@@ -18,6 +18,25 @@ public class HouseholdTransactionsViewModel(KeeperDataModel dataModel, PathFinde
         OneMonthReadingsViewModel oneMonthReadingsViewModel, IWindowManager windowManager) : Screen
 {
     public UtilityMetersModel UtilityMetersModel1 { get; set; } = null!;
+
+    public string ElectricityStr
+    {
+        get
+        {
+            var readings = dataModel.MinskElectricity.GetLastOrNew(UtilityMetersModel1.ReadingsDate);
+            return $"Эл-во: {readings.To:#,0.#} - {readings.From:#,0.#} = {readings.Volume:#,0.##} кВт*ч";
+        }
+    }
+
+    public string GasStr
+    {
+        get
+        {
+            var readings = dataModel.MinskGas.GetLastOrNew(UtilityMetersModel1.ReadingsDate);
+            return $"Газ: {readings.To:#,0.#} - {readings.From:#,0.#} = {readings.Volume:#,0.##} м³";
+        }
+    }
+
     public List<TransactionModel> PreviousPayments { get; set; } = null!;
     public TransactionModel TranInWork { get; set; } = new TransactionModel();
 
@@ -157,6 +176,8 @@ public class HouseholdTransactionsViewModel(KeeperDataModel dataModel, PathFinde
             NotifyOfPropertyChange(nameof(PaymentTemplates));
             NotifyOfPropertyChange(nameof(ForecastTotal));
             NotifyOfPropertyChange(nameof(UtilityMetersModel1));
+            NotifyOfPropertyChange(nameof(ElectricityStr));
+            NotifyOfPropertyChange(nameof(GasStr));
         }
     }
 

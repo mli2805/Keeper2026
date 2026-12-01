@@ -37,9 +37,10 @@ public class KeeperDataModel : PropertyChangedBase
     public List<CarModel> Cars { get; set; } = null!;
     public List<FuellingModel> FuellingVms { get; set; } = null!;
     public List<UtilityMetersModel> UtilityMeters { get; set; } = null!;
+    public List<UtilityMeterPayment> MinskElectricity { get; set; } = new();
+    public List<UtilityMeterPayment> MinskGas { get; set; } = new();
     public List<TodoTaskModel> TodoTasks { get; set; } = null!;
 
-    // новая, используется формой BankAccountMemoViewModel
     public List<BankAccountMemoModel> BankAccountMemoModels { get; set; } = null!;
     public List<CustomReminderModel> CustomReminderModels { get; set; } = null!;
 

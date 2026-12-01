@@ -46,7 +46,6 @@ public class UtilityMeterModel : PropertyChangedBase
         }
     }
 
-
     private double _amount;
     public double Amount
     {
@@ -60,8 +59,7 @@ public class UtilityMeterModel : PropertyChangedBase
             }
         }
     }
-
-
+   
     private double _tariff;
     public double Tariff
     {
@@ -72,6 +70,20 @@ public class UtilityMeterModel : PropertyChangedBase
             {
                 _tariff = value;
                 NotifyOfPropertyChange(() => Tariff);
+            }
+        }
+    }
+
+    private string _comment = string.Empty;
+    public string Comment
+    {
+        get => _comment;
+        set
+        {
+            if (_comment != value)
+            {
+                _comment = value;
+                NotifyOfPropertyChange(() => Comment);
             }
         }
     }

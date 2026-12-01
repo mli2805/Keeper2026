@@ -31,8 +31,8 @@
                         <TextBlock Text="Показания счетчиков" Margin="10,0,0,5"/>
                         <TextBlock Text="{Binding UtilityMetersModel1.ColdWaterStr}" Margin="15,0,0,5"/>
                         <TextBlock Text="{Binding UtilityMetersModel1.HotWaterStr}" Margin="15,0,0,5"/>
-                        <TextBlock Text="{Binding UtilityMetersModel1.ElectricityStr}" Margin="15,0,0,5"/>
-                        <TextBlock Text="{Binding UtilityMetersModel1.GasStr}" Margin="15,0,0,5"/>
+                        <TextBlock Text="{Binding ElectricityStr}" Margin="15,0,0,5"/>
+                        <TextBlock Text="{Binding GasStr}" Margin="15,0,0,5"/>
                         <Button Name="InputUtilityMeters" HorizontalAlignment="Right" 
                                 Content="Изменить" Height="28" Width="100" Margin="10,5"/>
                     </StackPanel>

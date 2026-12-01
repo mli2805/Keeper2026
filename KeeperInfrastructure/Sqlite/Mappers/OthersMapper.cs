@@ -95,21 +95,13 @@ public static class OthersMapper
             ColdWaterVolume = model.ColdWater.Volume,
             ColdWaterAmount = model.ColdWater.Amount,
             ColdWaterTariff = model.ColdWater.Tariff,
+            ColdWaterComment = model.ColdWater.Comment,
             HotWaterFrom = model.HotWater.From,
             HotWaterTo = model.HotWater.To,
             HotWaterVolume = model.HotWater.Volume,
             HotWaterAmount = model.HotWater.Amount,
             HotWaterTariff = model.HotWater.Tariff,
-            ElectricityFrom = model.Electricity.From,
-            ElectricityTo = model.Electricity.To,
-            ElectricityVolume = model.Electricity.Volume,
-            ElectricityAmount = model.Electricity.Amount,
-            ElectricityTariff = model.Electricity.Tariff,
-            GasFrom = model.Gas.From,
-            GasTo = model.Gas.To,
-            GasVolume = model.Gas.Volume,
-            GasAmount = model.Gas.Amount,
-            GasTariff = model.Gas.Tariff
+            HotWaterComment = model.HotWater.Comment
         };
     }
 
@@ -125,7 +117,8 @@ public static class OthersMapper
                 To = ef.ColdWaterTo,
                 Volume = ef.ColdWaterVolume,
                 Amount = ef.ColdWaterAmount,
-                Tariff = ef.ColdWaterTariff
+                Tariff = ef.ColdWaterTariff,
+                Comment = ef.ColdWaterComment
             },
             HotWater = new UtilityMeterModel
             {
@@ -133,23 +126,8 @@ public static class OthersMapper
                 To = ef.HotWaterTo,
                 Volume = ef.HotWaterVolume,
                 Amount = ef.HotWaterAmount,
-                Tariff = ef.HotWaterTariff
-            },
-            Electricity = new UtilityMeterModel
-            {
-                From = ef.ElectricityFrom,
-                To = ef.ElectricityTo,
-                Volume = ef.ElectricityVolume,
-                Amount = ef.ElectricityAmount,
-                Tariff = ef.ElectricityTariff
-            },
-            Gas = new UtilityMeterModel
-            {
-                From = ef.GasFrom,
-                To = ef.GasTo,
-                Volume = ef.GasVolume,
-                Amount = ef.GasAmount,
-                Tariff = ef.GasTariff
+                Tariff = ef.HotWaterTariff,
+                Comment = ef.HotWaterComment
             }
         };
     }

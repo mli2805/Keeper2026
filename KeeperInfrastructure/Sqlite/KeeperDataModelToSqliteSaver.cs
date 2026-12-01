@@ -35,6 +35,8 @@ public class KeeperDataModelToSqliteSaver(IDbContextFactory<KeeperDbContext> fac
 
             keeperDbContext.Cars.AddRange(keeperDataModel.Cars.Select(c => c.ToEf()));
             keeperDbContext.UtilityMeters.AddRange(keeperDataModel.UtilityMeters.Select(m => m.ToEf()));
+            keeperDbContext.MinskElectricity.AddRange(keeperDataModel.MinskElectricity.Select(p => p.ToEf()));
+            keeperDbContext.MinskGas.AddRange(keeperDataModel.MinskGas.Select(p => p.ToEf()));
             keeperDbContext.TodoTasks.AddRange(keeperDataModel.TodoTasks.Select(t => t.ToEf()));
             keeperDbContext.DepositOffers.AddRange(keeperDataModel.DepositOffers.Select(o => o.FromModel()));
 

@@ -24,6 +24,10 @@ public class KeeperDbContext : DbContext
     public DbSet<CarYearMileageEf> CarYearMileages { get; set; }
 
     public DbSet<UtilityMetersEf> UtilityMeters { get; set; }
+    public DbSet<UtilityMeterPaymentEf> MinskElectricity => Set<UtilityMeterPaymentEf>(nameof(MinskElectricity));
+    public DbSet<UtilityMeterPaymentEf> MinskGas => Set<UtilityMeterPaymentEf>(nameof(MinskGas));
+
+
 
     public DbSet<TodoTaskEf> TodoTasks { get; set; }
     public DbSet<TodoSubtaskEf> TodoSubtasks { get; set; }
@@ -52,6 +56,18 @@ public class KeeperDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.SharedTypeEntity<UtilityMeterPaymentEf>(nameof(MinskElectricity), entity =>
+        {
+            entity.ToTable(nameof(MinskElectricity));
+            entity.HasKey(p => p.Id);
+        });
+
+        modelBuilder.SharedTypeEntity<UtilityMeterPaymentEf>(nameof(MinskGas), entity =>
+        {
+            entity.ToTable(nameof(MinskGas));
+            entity.HasKey(p => p.Id);
+        });
+
         modelBuilder.Entity<CarEf>()
             .HasMany(c => c.YearMileages)
             .WithOne(m => m.Car)
