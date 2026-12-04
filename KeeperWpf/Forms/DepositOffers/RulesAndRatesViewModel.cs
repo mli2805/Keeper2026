@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Caliburn.Micro;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
@@ -6,7 +7,6 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
-using Caliburn.Micro;
 
 namespace KeeperWpf;
 
@@ -14,6 +14,7 @@ namespace KeeperWpf;
 public class RulesAndRatesViewModel(KeeperDataModel dataModel, IWindowManager windowManager) : Screen
 {
     public string _title = null!;
+    private double currentRefinancingRate => dataModel.RefinancingRates.Last().Value;
     public DepoCondsModel Conditions { get; set; } = null!;
     public ObservableCollection<DepositRateLine> Rows { get; set; } = null!;
     public DateTime NewDate { get; set; } = DateTime.Today;
@@ -30,9 +31,8 @@ public class RulesAndRatesViewModel(KeeperDataModel dataModel, IWindowManager wi
         {
             if (value == _selectedOperation) return;
             _selectedOperation = value;
-            Conditions.RateFormula = $"СР {SelectedOperation} {FormulaK}";
             NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(SaveFormulaAs));
+            UpdateLinkedRate();
         }
     }
 
@@ -44,32 +44,58 @@ public class RulesAndRatesViewModel(KeeperDataModel dataModel, IWindowManager wi
         {
             if (value.Equals(_formulaK)) return;
             _formulaK = value;
-            Conditions.RateFormula = $"СР {SelectedOperation} {FormulaK.ToString(CultureInfo.InvariantCulture)}";
             NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(SaveFormulaAs));
+            UpdateLinkedRate();
         }
     }
 
-    public string SaveFormulaAs => Conditions.RateFormula;
+    private string _linkedRate = "";
+    public string LinkedRate
+    {
+        get => _linkedRate;
+        set
+        {
+            if (value == _linkedRate) return;
+            _linkedRate = value;
+            NotifyOfPropertyChange();
+        }
+    }
 
     public void Initialize(string title, DepoCondsModel conditions, DepositRateType rateType)
     {
         _title = title;
+        var cp = dataModel.RefinancingRates.Last().Value;
         Conditions = conditions;
 
         FormulaVisibility = rateType == DepositRateType.Linked ? Visibility.Visible : Visibility.Collapsed;
         if (rateType == DepositRateType.Linked)
         {
-            if (Conditions.RateFormula == null) Conditions.RateFormula = "СР * -1";
-            RateFormula.TryParse(conditions.RateFormula, out string op, out double k);
-            SelectedOperation = Operations.First(o => o == op);
-            FormulaK = k;
+            if (Conditions.RateFormula == "") 
+            {
+                FormulaK = 0;
+                SelectedOperation = "*";
+            }
+            else
+            {
+                RateFormula.TryParse(conditions.RateFormula, out string op, out double k);
+                SelectedOperation = Operations.First(o => o == op);
+                FormulaK = k;
+            }
+           
+            UpdateLinkedRate();
         }
 
         Rows = [.. conditions.RateLines];
         if (Rows.Count == 0)
             Rows.Add(CreateRateLine(
-                rateType == DepositRateType.Linked ? (decimal)RateFormula.Calculate(Conditions.RateFormula, 1) : 0));
+                rateType == DepositRateType.Linked ? (decimal)RateFormula.Calculate(Conditions.RateFormula, cp) : 0));
+    }
+
+    private void UpdateLinkedRate()
+    {
+        Conditions.RateFormula = $"СР {SelectedOperation} {FormulaK.ToString(CultureInfo.InvariantCulture)}";
+        var rate = (decimal)RateFormula.Calculate(Conditions.RateFormula, currentRefinancingRate);
+        LinkedRate = $"{Conditions.RateFormula} = {rate}";
     }
 
     private static DepositRateLine CreateRateLine(decimal rate)

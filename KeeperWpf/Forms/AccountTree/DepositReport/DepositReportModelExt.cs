@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Linq;
 
 namespace KeeperWpf;
@@ -37,7 +38,7 @@ public static class DepositReportModelExt
 
         model.BalanceAtEndUsd = model.IsInUsd
             ? model.Balance.Currencies[CurrencyCode.USD]
-            : model.Balance.Currencies[model.BankAccount.MainCurrency == CurrencyCode.BYR ? CurrencyCode.BYN : model.BankAccount.MainCurrency] 
+            : model.Balance.Currencies[model.BankAccount.MainCurrency]
               / (decimal)model.RateForecast.Value;
         model.ForecastUsd = model.BalanceAtEndUsd + model.MoreRevenueUsd - model.ContributionUsd + model.ConsumptionUsd;
 
@@ -49,50 +50,107 @@ public static class DepositReportModelExt
     private static void ForeseeRevenue(DepositReportModel model, KeeperDataModel dataModel)
     {
         var lastRevenue = model.Traffic.LastOrDefault(t => t.Type == DepositOperationType.Revenue);
-        var lastRevenueDate = lastRevenue?.Date ?? model.BankAccount.StartDate.AddDays(-1);
+        var lastRevenueDate = lastRevenue?.Date ?? model.BankAccount.StartDate;
 
         var depositOffer = dataModel.DepositOffers.First(o => o.Id == model.BankAccount.DepositOfferId);
         model.MoreRevenue = GetRevenueUptoDepoFinish(model.BankAccount, depositOffer, lastRevenueDate,
-            model.Balance.Currencies[model.BankAccount.MainCurrency == CurrencyCode.BYR ? CurrencyCode.BYN : model.BankAccount.MainCurrency]);
+            model.Balance.Currencies[model.BankAccount.MainCurrency]);
         model.MoreRevenueUsd = model.IsInUsd
             ? model.MoreRevenue
             : model.MoreRevenue / (decimal)((model.RateNow.Value + model.RateForecast.Value) / 2);
     }
 
     private static decimal GetRevenueUptoDepoFinish
-        (BankAccountModel bankAccount, DepositOfferModel depositOffer, DateTime lastReceivedRevenueDate, decimal currentAmount)
+        (BankAccountModel bankAccount, DepositOfferModel depositOffer, DateTime lastReceivedRevenueDate,
+        decimal currentAmount)
     {
-        var conditionses = depositOffer.CondsList
+        DepoCondsModel conditions = depositOffer.CondsList
             .OrderBy(c => c.DateFrom)
             .Last(c => c.DateFrom <= bankAccount.StartDate);
 
-        var rateLines =
-            conditionses.RateLines.Where(l => l.AmountFrom <= currentAmount && l.AmountTo >= currentAmount).
-                OrderBy(o => o.DateFrom).ToArray();
+        // бывает, что ставка зависит от суммы - здесь неправильно,
+        // т.к. сумма может меняться в течение срока депозита
+        // (доп взносы предсказать нельзя, а вот капитализацию процентов можно) - надо исправить.
+        // Кроме того, ставка может меняться, причем, если ставка прявязана к СР, то новой строки не будет,
+        // надо проверять нет ли новой строки в таблице СР
+        // (о изменении ставки по вкладу или СР могут объявить заранее, поэтому проверяем это при прогнозе по вкладу) - надо учесть
 
-        decimal revenue = 0;
-        int i;
-        for (i = 0; i < rateLines.Length; i++)
+
+        decimal totalInterest = 0;
+        while (true)
         {
-            if (rateLines[i].DateFrom > lastReceivedRevenueDate) break;
+            var nextRevenueDate = GetNextRevenueDate(bankAccount, depositOffer, lastReceivedRevenueDate);
+            var interestForPeriod = GetInterestForPeriod(
+                conditions, lastReceivedRevenueDate, nextRevenueDate, currentAmount);
+            totalInterest += interestForPeriod;
+            if (conditions.IsCapitalized)
+                currentAmount += interestForPeriod;
+            lastReceivedRevenueDate = nextRevenueDate;
+
+            Debug.WriteLine($"{nextRevenueDate}: + {interestForPeriod:N2} (%%) = {currentAmount:N2}");
+            Console.WriteLine($"{nextRevenueDate}: + {interestForPeriod:N2} (%%) = {currentAmount:N2}");
+
+            if (nextRevenueDate == bankAccount.FinishDate) break;
         }
 
-        if (i == rateLines.Length) i--;
-
-        var startPeriod = lastReceivedRevenueDate;
-        for (int j = i; j < rateLines.Length; j++)
-        {
-            var endOfPeriod = bankAccount.FinishDate;
-            if (rateLines.Length > j + 1 && rateLines[j + 1].DateFrom < endOfPeriod)
-                endOfPeriod = rateLines[j + 1].DateFrom;
-
-            var days = (endOfPeriod - startPeriod).Days;
-            revenue = revenue + currentAmount * rateLines[j].Rate / 100 * days / 365;
-        }
-
-        return revenue;
+        return totalInterest;
     }
 
+    private static DateTime GetNextRevenueDate
+        (BankAccountModel bankAccount, DepositOfferModel depositOffer, DateTime lastReceivedRevenueDate)
+    {
+        DepoCondsModel conditions = depositOffer.CondsList
+            .OrderBy(c => c.DateFrom)
+            .Last(c => c.DateFrom <= bankAccount.StartDate);
+
+        if (conditions.EveryStartDay)
+            return lastReceivedRevenueDate.AddMonths(1).NotLaterThan(bankAccount.FinishDate);
+        if (conditions.EveryFirstDayOfMonth)
+            return new DateTime(lastReceivedRevenueDate.Year, lastReceivedRevenueDate.Month, 1)
+                .AddMonths(1).NotLaterThan(bankAccount.FinishDate);
+        if (conditions.EveryLastDayOfMonth)
+            return new DateTime(lastReceivedRevenueDate.Year, lastReceivedRevenueDate.Month, 1)
+                .AddMonths(2).AddDays(-1).NotLaterThan(bankAccount.FinishDate);
+        if (conditions.EveryNDays)
+            return lastReceivedRevenueDate
+                .AddDays(conditions.NDays).NotLaterThan(bankAccount.FinishDate);
+
+        throw new InvalidOperationException("Не выбрана дата начисления процентов.");
+    }
+
+    private static DateTime NotLaterThan(this DateTime date, DateTime maxDate)
+    {
+        return date > maxDate ? maxDate : date;
+    }
+
+    // за период между начислениями процентов ставка может меняться
+    private static decimal GetInterestForPeriod(DepoCondsModel conditions,
+        DateTime startDate, DateTime endDate, decimal amount)
+    {
+        var interestForPeriod = 0.0m;
+        for (var date = startDate; date < endDate; date = date.AddDays(1))
+        {
+            var rate = GetInterestRateForDate(conditions, amount, date);
+            var daysInYear = conditions.IsFactDays 
+                ? DateTime.IsLeapYear(date.Year) ? 366 : 365
+                : 360;
+            interestForPeriod += amount * rate / 100 / daysInYear;
+        }
+        return Math.Round(interestForPeriod, 2);
+    }
+
+    private static decimal GetInterestRateForDate(DepoCondsModel conditions, decimal amount, DateTime date)
+    {
+        var rateLine = conditions.RateLines
+            .Where(l => l.AmountFrom <= amount && l.AmountTo >= amount)
+            .OrderBy(l => l.DateFrom)
+            .LastOrDefault(l => l.DateFrom <= date);
+        if (rateLine == null)
+            throw new InvalidOperationException($"Не найдена ставка по депозиту на дату {date:dd.MM.yyyy} для суммы {amount:0.00}.");
+        return rateLine.Rate;
+    }
+
+    // линейная экстраполяция курса доллара на конец срока депозита
     private static void ForeseeRate(DepositReportModel model, KeeperDataModel dataModel)
     {
         if (model.IsInUsd) return;

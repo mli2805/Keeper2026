@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Globalization;
 using System.Linq;
 
 namespace KeeperWpf;
@@ -27,19 +28,16 @@ public static class RateFormula
         return true;
     }
 
-    // это изменение сделано в основной ветке (develop)
-    // changed in branch-diff
-
     public static double Calculate(string formula, double cp)
     {
         if (!TryParse(formula, out string operation, out double k)) return 0;
 
         switch (operation)
         {
-            case "*": return cp * k;
-            case "+": return cp + k;
-            case "/": return cp / k;
-            case "-": return cp - k;
+            case "*": return Math.Round(cp * k, 2);
+            case "+": return Math.Round(cp + k, 2);
+            case "/": return Math.Round(cp / k, 2);
+            case "-": return Math.Round(cp - k, 2);
         }
         return 0;
     }

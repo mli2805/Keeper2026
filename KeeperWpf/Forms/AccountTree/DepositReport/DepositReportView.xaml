@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d"
-        Width="888" WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d" FontSize="14"
+        SizeToContent="WidthAndHeight" WindowStartupLocation="CenterScreen"
          >
     <DockPanel>
         <StackPanel Name="Header" DockPanel.Dock="Top" Margin="5,5,5,15">
@@ -45,7 +45,7 @@
                            HorizontalAlignment="Left" FontWeight="Bold"/>
             </StackPanel>
         </DockPanel>
-        <ListView ItemsSource="{Binding Model.Traffic}">
+        <ListView ItemsSource="{Binding Model.Traffic}" Height="500">
             <ListView.Resources>
                 <Style TargetType="ListViewItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -54,29 +54,30 @@
             <!-- ReSharper disable Xaml.BindingWithContextNotResolved -->
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Дата" DisplayMemberBinding="{Binding Date, StringFormat='{}{0:dd/MM/yyyy}'}" Width="80" />
-                    <GridViewColumn Header="До операции" Width="120">
+                    <GridViewColumn Header="Дата" DisplayMemberBinding="{Binding Date, StringFormat='{}{0:dd/MM/yyyy}'}"
+                                    Width="100" />
+                    <GridViewColumn Header="До операции" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Before}" HorizontalAlignment="Right" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="Ушло" Width="120">
+                    <GridViewColumn Header="Ушло" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Outcome}" HorizontalAlignment="Right" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="Пришло" Width="120">
+                    <GridViewColumn Header="Пришло" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Income}" HorizontalAlignment="Right" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="После" Width="120">
+                    <GridViewColumn Header="После" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding After}" HorizontalAlignment="Right" />

@@ -17,7 +17,7 @@ public static class DepoRevenueInThisMonthCalculator
             t.Value.MyAccount.Id == depo.Id && t.Value.Operation == OperationType.Доход).Value;
         var lastReceivedRevenueDate = lastRevenueTran?.Timestamp ?? depo.BankAccount!.StartDate;
 
-        var revenueDates = GetNotPaidRevenueDates(conditions, lastReceivedRevenueDate);
+        var revenueDates = GetNotPaidRevenueDates(conditions, lastReceivedRevenueDate).ToList();
 
         var depositBalance = new Balance();
         decimal revenue = 0;
@@ -43,6 +43,10 @@ public static class DepoRevenueInThisMonthCalculator
                 if (date.Date == enumerator.Current.Date)
                 {
                     yield return new Tuple<DateTime, decimal>(date, revenue);
+                    if (conditions.IsCapitalized)
+                    {
+                        depositBalance.Add(depo.BankAccount!.MainCurrency, revenue);
+                    }
                     revenue = 0;
                     if (!enumerator.MoveNext())
                     {

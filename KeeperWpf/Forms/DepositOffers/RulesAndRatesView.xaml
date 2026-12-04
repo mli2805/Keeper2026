@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:keeperWpf="clr-namespace:KeeperWpf"
-        mc:Ignorable="d"
+        mc:Ignorable="d" FontSize="14"
         SizeToContent="WidthAndHeight" WindowStartupLocation="CenterScreen" 
         d:DataContext="{d:DesignInstance keeperWpf:RulesAndRatesViewModel}">
     <Window.Resources>
@@ -20,23 +20,22 @@
     </Window.Resources>
     <DockPanel>
         <StackPanel DockPanel.Dock="Top" Margin="5" Orientation="Horizontal">
-            <TextBlock Text="Ставки и правила для депозитов открытых с даты: " Margin="5,8,5,5"/>
+            <TextBlock Text="Ставки и правила для депозитов открытых с: " Margin="5,8,5,5"/>
             <DatePicker Margin="5" HorizontalAlignment="Right" 
-                        SelectedDate="{Binding Conditions.DateFrom}" Width="96" />
+                        SelectedDate="{Binding Conditions.DateFrom}" Width="120" />
         </StackPanel>
         <GroupBox DockPanel.Dock="Top" Header="Формула вычисления процентов" Margin="5"
                   Visibility="{Binding FormulaVisibility}">
             <StackPanel >
                 <StackPanel Orientation="Horizontal" Margin="5">
-                    <TextBlock Margin="5" Text="СР " />
-                    <ComboBox Width="40" Height="20" ItemsSource="{Binding Operations}"
+                    <TextBlock Margin="5" Text="СР " VerticalAlignment="Center" />
+                    <ComboBox Width="40" Height="24" ItemsSource="{Binding Operations}"
                               SelectedItem="{Binding SelectedOperation}"/>
-                    <keeperWpf:FlexibleNumericTextBox Margin="5" Width="34"
-                                                      Value="{Binding FormulaK, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock Margin="5" Text="сохранено как " Foreground="Gray"/>
-                    <TextBlock Margin="5" Text="{Binding SaveFormulaAs, Mode=OneWay}" 
-                               Foreground="Gray" />
-                    <Button Content="Пересчитать таблицу" Name="RecalculateRates" Margin="5" Width="130" Height="20"/>
+                    <keeperWpf:FlexibleNumericTextBox Margin="5" Width="48"
+                         Value="{Binding FormulaK, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Margin="5" Text="{Binding LinkedRate, Mode=OneWay}" 
+                               Foreground="Gray" VerticalAlignment="Center"/>
+                    <Button Content="Пересчитать таблицу" Name="RecalculateRates" Margin="5" Width="160" Height="24"/>
                 </StackPanel>
 
                 <TextBlock Text="   Таблицу %% надо заполнять - на нее вычисления завязаны"/>
@@ -72,21 +71,22 @@
 
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom" Margin="5">
-            <Button Name="AddLine" Margin="5" Width="150" HorizontalAlignment="Left" Content="Добавить строку" />
+            <Button Name="AddLine" Margin="5" Width="150" Height="24" HorizontalAlignment="Left" Content="Добавить строку" />
             <StackPanel Orientation="Horizontal">
-                <Button Name="RepeatDay" Margin="5" Width="263" HorizontalAlignment="Left" Content="Скопировать последний день на дату" />
-                <DatePicker Margin="5" HorizontalAlignment="Right" SelectedDate="{Binding NewDate}" Width="96" />
+                <Button Name="RepeatDay" Margin="5" Width="270" HorizontalAlignment="Left" Content="Скопировать последний день на дату" />
+                <DatePicker Margin="5" HorizontalAlignment="Right" SelectedDate="{Binding NewDate}" Width="120" />
             </StackPanel>
         </StackPanel>
-        <DataGrid x:Name="RatesGrid" Margin="5,5,5,0" Padding="5" Height="300"
+        <DataGrid x:Name="RatesGrid" Margin="5,5,5,0" Padding="5" Height="200"
               ItemsSource="{Binding Rows}" AutoGenerateColumns="False" 
               ColumnHeaderStyle="{StaticResource HeaderTextStyle}"
-              Foreground="Black" HorizontalGridLinesBrush="#FFC5C3C3" VerticalGridLinesBrush="#FFC5C3C3" VerticalScrollBarVisibility="Visible">
+              Foreground="Black" HorizontalGridLinesBrush="#FFC5C3C3" VerticalGridLinesBrush="#FFC5C3C3" 
+                  VerticalScrollBarVisibility="Visible">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="с даты" Width="90" 
+                <DataGridTextColumn Header="с даты" Width="100" 
                             Binding="{Binding DateFrom, StringFormat='dd MMM yyyy'}">
                 </DataGridTextColumn>
-                <DataGridTemplateColumn Header="с суммы" Width="110">
+                <DataGridTemplateColumn Header="с суммы" Width="120">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding AmountFrom, StringFormat='{}{0:#,0}'}" Style="{StaticResource TextBlockToRightStyle}"/>
@@ -98,7 +98,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="по сумму" Width="110">
+                <DataGridTemplateColumn Header="по сумму" Width="120">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding AmountTo, StringFormat='{}{0:#,#}'}" Style="{StaticResource TextBlockToRightStyle}"/>
@@ -110,7 +110,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="ставка" Width="50">
+                <DataGridTemplateColumn Header="ставка" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Rate, StringFormat='{}{0:#,0.###}'}" Style="{StaticResource TextBlockToRightStyle}"/>
