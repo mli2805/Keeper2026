@@ -355,6 +355,12 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         await windowManager.ShowDialogAsync(toDoViewModel);
     }
 
+    public async Task ShowToDoKeeperForm()
+    {
+        toDoViewModel.Initialize(TodoCategory.Keeper);
+        await windowManager.ShowDialogAsync(toDoViewModel);
+    }
+
     public async Task ShowToDoCommonForm()
     {
         toDoViewModel.Initialize(TodoCategory.Common);
