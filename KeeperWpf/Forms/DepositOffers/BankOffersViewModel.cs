@@ -26,12 +26,16 @@ public class BankOffersViewModel(IWindowManager windowManager, KeeperDataModel d
         }
     }
 
-    // 161 - папка Карточки
+    // 159 - В банке
+    // 161 - папка Карточки и счета
     // 166 - папка Депозиты
     // 902 - папка Трастовые
 
+    // 393 - Закрытые
+
     public SolidColorBrush DepositBrush { get; set; } = Brushes.PaleGreen;
     public SolidColorBrush CardBrush { get; set; } = Brushes.PeachPuff;
+    public SolidColorBrush AccountBrush { get; set; } = Brushes.PaleGoldenrod;
     public SolidColorBrush TrustBrush { get; set; } = Brushes.LightPink;
     public SolidColorBrush ClosedBrush { get; set; } = Brushes.LightGray;
     public SolidColorBrush NotInUseBrush { get; set; } = Brushes.Transparent;
@@ -41,26 +45,30 @@ public class BankOffersViewModel(IWindowManager windowManager, KeeperDataModel d
 
         foreach (var depositOfferModel in dataModel.DepositOffers)
         {
-            var account = dataModel.AcMoDict.Values.FirstOrDefault(a =>
-                (a.IsDeposit && a.BankAccount!.DepositOfferId == depositOfferModel.Id)
-                || (a.IsCard && a.BankAccount!.DepositOfferId == depositOfferModel.Id));
+            List<AccountItemModel> accounts = dataModel.AcMoDict.Values.Where(a =>
+                a.BankAccount != null && a.BankAccount.DepositOfferId == depositOfferModel.Id).ToList(); 
 
-            if (account != null)
-            {
-                if (account.Is(166))
-                    depositOfferModel.BackgroundColor = DepositBrush;
-                else if (account.Is(161))
-                    depositOfferModel.BackgroundColor = CardBrush;
-                else if (account.Is(902))
-                    depositOfferModel.BackgroundColor = TrustBrush;
-                else // счет к такой оферте существует, но не в этих папках, значит закрыт 
-                    depositOfferModel.BackgroundColor = ClosedBrush;
-            }
-            else
+            if (accounts.Count == 0)
             {
                 // для этой оферты нет счета вообще (счет открыт не как депозит), желательно переделать каким-то образом
                 depositOfferModel.BackgroundColor = NotInUseBrush;
             }
+            else
+            {
+                AccountItemModel? account = accounts.FirstOrDefault(a => !a.Is(393));
+                if (account == null) // счета к такой оферте существует, но все закрыты
+                    depositOfferModel.BackgroundColor = ClosedBrush;
+                else
+                {
+                    if (account.Is(166))
+                        depositOfferModel.BackgroundColor = DepositBrush;
+                    else if (account.Is(161))
+                        depositOfferModel.BackgroundColor = account.IsCard ? CardBrush : AccountBrush;
+                    else if (account.Is(902))
+                        depositOfferModel.BackgroundColor = TrustBrush;
+                }
+            }
+            
             Rows.Add(depositOfferModel);
         }
 

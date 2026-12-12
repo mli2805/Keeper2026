@@ -10,7 +10,8 @@ namespace KeeperWpf;
 
 [ExportViewModel(ViewModelLifetime.SingleInstance)]
 public class OneBankAccountViewModel(KeeperDataModel dataModel, AccountRepository accountRepository,
-    IWindowManager windowManager, MoneyBackViewModel moneyBackViewModel) : Screen
+    IWindowManager windowManager, OneBankOfferViewModel oneBankOfferViewModel, 
+    MoneyBackViewModel moneyBackViewModel) : Screen
 {
     private bool _isInAddMode;
     private bool _isCard;
@@ -149,6 +150,12 @@ public class OneBankAccountViewModel(KeeperDataModel dataModel, AccountRepositor
     {
         var cap = _isInAddMode ? "Добавить счет в банке" : "Изменить счет в банке";
         DisplayName = $"{cap} (id = {AccountItemInWork.Id})";
+    }
+
+    public async Task ToDepoOffer()
+    {
+        oneBankOfferViewModel.Initialize(SelectedDepositOffer);
+        await windowManager.ShowWindowAsync(oneBankOfferViewModel);
     }
 
     public void BuildDepoName()

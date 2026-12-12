@@ -30,7 +30,7 @@
                 <Rectangle Margin="3,10,3,10" Height="1" Stroke="LightGray" StrokeThickness="1,0" />
 
                 <StackPanel Orientation="Horizontal" Margin="5">
-                    <TextBlock Margin="5, 10,5,5" Width="75" Text="Офер (депо)"  />
+                    <Button Name="ToDepoOffer" Margin="5, 5,5,5" Height="25" Width="75" Content=">>  Офер"  />
                     <ComboBox Margin="5" Width="225" Height="25" HorizontalAlignment="Stretch"
                        ItemsSource="{Binding DepositOffers}"
                        SelectedItem="{Binding SelectedDepositOffer}" />
