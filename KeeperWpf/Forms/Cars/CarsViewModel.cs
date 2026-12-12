@@ -70,7 +70,7 @@ public class CarsViewModel(PathFinder pathFinder, KeeperDataModel dataModel, IWi
             var yearMileageModel = YearMileagesToShow[i];
             Period period = new Period(SelectedCar.PurchaseDate.AddYears(i),
                 SelectedCar.PurchaseDate.AddYears(i + 1).AddMilliseconds(-1));
-            if (period.FinishMoment > SelectedCar.SaleDate) period.FinishMoment = SelectedCar.SaleDate;
+            if (period.FinishMoment > SelectedCar.SaleDate) period.FinishMoment = SelectedCar.SaleDate.GetEndOfDate();
             yearMileageModel.YearNumber = i + 1;
             yearMileageModel.Period = period;
 
@@ -88,7 +88,7 @@ public class CarsViewModel(PathFinder pathFinder, KeeperDataModel dataModel, IWi
                 var currentYear = new YearMileageModel()
                 {
                     CarId = SelectedCar.CarAccountId,
-                    Period = new Period(lastYear.Period.FinishMoment.Date.AddDays(1), DateTime.Today.AddDays(1).AddMilliseconds(-1)),
+                    Period = new Period(lastYear.Period.FinishMoment.Date.AddDays(1), DateTime.Today.GetEndOfDate()),
                     YearNumber = lastYear.YearNumber + 1,
                     Odometer = SelectedCar.SaleMileage,
                     Mileage = SelectedCar.SaleMileage - prevOdometer
@@ -242,15 +242,14 @@ public class CarsViewModel(PathFinder pathFinder, KeeperDataModel dataModel, IWi
 
     public bool IsAggregateCategories { get; set; } = true;
     public bool DrawFuelTable { get; set; } = false;
-    public bool IsBynInReport { get; set; }
+    public bool IsBynInReport { get; set; } = true;
     public async Task ShowCarReport()
     {
         if (SelectedCar.Id < 3) return;
 
         try
         {
-            var document = dataModel.CreateCarReport(SelectedCar.Id, 
-                IsAggregateCategories, DrawFuelTable, IsBynInReport);
+            var document = dataModel.CreateCarReport(SelectedCar.Id, IsAggregateCategories, DrawFuelTable, IsBynInReport);
             var dataFolder = pathFinder.GetDataFolder();
             string filename = $@"reports\{SelectedCar.Title}.pdf";
             var path = System.IO.Path.Combine(dataFolder, filename);

@@ -1,4 +1,5 @@
 ﻿using Caliburn.Micro;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace KeeperWpf;
@@ -39,6 +40,8 @@ public class OneCarViewModel : Screen
 
     public async Task Save()
     {
+        CarInWork.YearsMileage.Last().Odometer = CarInWork.SaleMileage;
+
         await TryCloseAsync(true);
     }
 

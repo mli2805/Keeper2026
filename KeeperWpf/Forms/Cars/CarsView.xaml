@@ -126,11 +126,11 @@
                                             Binding="{Binding Mileage, StringFormat={}{0:# ###}}"/>
                         <keeperWpf:DgRightAlignedColumn Header="одометр" Width="70" 
                                             Binding="{Binding Odometer, StringFormat={}{0:# ###}}"/>
-                        <keeperWpf:DgRightAlignedColumn Header="$ сумма за год" Width="65" 
+                        <keeperWpf:DgRightAlignedColumn Header="$ за год" Width="65" 
                                             Binding="{Binding YearAmount, StringFormat={}{0:# ###.0}}"/>
-                        <keeperWpf:DgRightAlignedColumn Header="$ сумма в день" Width="65" 
+                        <keeperWpf:DgRightAlignedColumn Header="$ в день" Width="65" 
                                             Binding="{Binding DayAmount, StringFormat=N1}"/>
-                        <keeperWpf:DgRightAlignedColumn Header="$ цена за км" Width="60" 
+                        <keeperWpf:DgRightAlignedColumn Header="$ за км" Width="60" 
                                             Binding="{Binding PricePerKm, StringFormat=N2}"/>
                     </DataGrid.Columns>
                 </DataGrid>
