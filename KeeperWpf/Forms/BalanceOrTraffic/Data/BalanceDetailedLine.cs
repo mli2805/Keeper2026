@@ -2,8 +2,8 @@
 
 public class BalanceDetailedLine
 {
-    public CurrencyCode Currency;
-    public decimal Amount;
-    public decimal AmountInUsd;
-    public decimal PercentOfBalance;
+    public CurrencyCode Currency { get; set; }
+    public decimal Amount { get; set; }
+    public decimal AmountInUsd { get; set; }
+    public decimal PercentOfBalance { get; set; }
 }

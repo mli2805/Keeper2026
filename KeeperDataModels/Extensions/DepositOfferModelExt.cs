@@ -1,7 +1,4 @@
-﻿using System;
-using System.Linq;
-
-namespace KeeperWpf;
+﻿namespace KeeperDataModels;
 
 public static class DepositOfferModelExt
 {

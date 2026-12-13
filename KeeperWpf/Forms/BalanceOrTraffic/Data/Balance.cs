@@ -48,6 +48,13 @@ public class Balance
         foreach (var currency in balance.Currencies) { Add(currency.Key, currency.Value); }
     }
 
+    public Balance GetSum(Balance balance)
+    {
+        var result = new Balance(this);
+        foreach (var currency in balance.Currencies) { result.Add(currency.Key, currency.Value); }
+        return result;
+    }
+
     public void SubBalance(Balance balance)
     {
         foreach (var currency in balance.Currencies) { Sub(currency.Key, currency.Value); }

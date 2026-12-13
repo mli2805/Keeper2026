@@ -4,8 +4,8 @@ namespace KeeperWpf;
 
 public class BalanceWithDetails
 {
-    public List<BalanceDetailedLine> Lines = new List<BalanceDetailedLine>();
-    public decimal TotalInUsd;
+    public List<BalanceDetailedLine> Lines { get; set; } = new List<BalanceDetailedLine>();
+    public decimal TotalInUsd { get; set; }
 
     public IEnumerable<string> ToStrings()
     {

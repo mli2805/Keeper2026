@@ -6,17 +6,11 @@ using Caliburn.Micro;
 namespace KeeperWpf;
 
 [ExportViewModel]
-public class OpenDepositsViewModel : Screen
+public class OpenDepositsViewModel(
+    KeeperDataModel keeperDataModel, MoneyAvailabilityViewModel moneyAvailabilityViewModel) : Screen
 {
-    private readonly KeeperDataModel _dataModel;
-    public List<DepositVm> Rows { get; private set; } = null!;
-
-    public List<DepoTotalVm> Totals { get; private set; } = null!;
-
-    public OpenDepositsViewModel(KeeperDataModel dataModel)
-    {
-        _dataModel = dataModel;
-    }
+    public List<OpenDepositVm> Rows { get; private set; } = null!;
+    public MoneyAvailabilityViewModel MoneyAvailabilityViewModel { get; } = moneyAvailabilityViewModel;
 
     protected override void OnViewLoaded(object view)
     {
@@ -25,128 +19,19 @@ public class OpenDepositsViewModel : Screen
 
     public void Initialize()
     {
-        Rows = _dataModel.GetOpenDepositsOrderedByFinishDate().Select(Convert).ToList();
-
-        EvaluateDepoTotals();
-        EvaluateDepoAndMatras();
-        EvaluateAllMine();
-        foreach (var l in Totals.Where(t => t.AllMine.SumUsd == 0).ToList())
-            Totals.Remove(l);
+        Rows = keeperDataModel.GetOpenDepositsOrderedByFinishDate().Select(Convert).ToList();
+        MoneyAvailabilityViewModel.Initialize();
     }
 
-    private void EvaluateDepoAndMatras()
+    private OpenDepositVm Convert(AccountItemModel accountItemModel)
     {
-        var matras = new[] { 167, 168, 1097 };  // шкаф
-
-        var balance = new Balance();
-        foreach (var id in matras)
-        {
-            var accountItemModel = _dataModel.AcMoDict[id];
-            var calc = new TrafficOfAccountBranchCalculator(_dataModel, accountItemModel,
-                new Period() { FinishMoment = DateTime.Now });
-            balance.AddBalance(calc.Evaluate());
-        }
-
-        decimal total = 0;
-        foreach (var pair in balance.Currencies)
-        {
-            var line = Totals.First(l => l.Currency == pair.Key && !l.IsAggregateLine);
-            line.DepoAndMatras.Currency = pair.Key;
-            var sum = line.Depo.Sum + pair.Value;
-            line.DepoAndMatras.Sum = sum;
-            var inUsd = line.Currency == CurrencyCode.USD ? sum : _dataModel.AmountInUsd(DateTime.Now, pair.Key, sum);
-            total += inUsd;
-            line.DepoAndMatras.SumUsd = inUsd;
-        }
-
-        var notInMatras = Totals.Where(t => t.DepoAndMatras.SumUsd == 0 && !t.IsAggregateLine).ToList();
-        foreach (var line in notInMatras)
-        {
-            line.DepoAndMatras = line.Depo.Clone();
-            total += line.Depo.SumUsd;
-        }
-
-        var full = Totals.First(l => l.IsAggregateLine);
-        full.DepoAndMatras.SumUsd = total;
-        full.DepoAndMatras.Currency = CurrencyCode.USD;
-
-        foreach (var line in Totals.Where(t => t.DepoAndMatras.Sum > 0))
-            line.DepoAndMatras.Percent = line.DepoAndMatras.SumUsd / total;
-    }
-
-    private void EvaluateAllMine()
-    {
-        var allMine = _dataModel.AcMoDict[158]; // мои
-        var calc = new TrafficOfAccountBranchCalculator(_dataModel, allMine,
-            new Period() { FinishMoment = DateTime.Now });
-        var balance = calc.Evaluate();
-
-        decimal total = 0;
-        foreach (var pair in balance.Currencies)
-        {
-            var line = Totals.First(l => !l.IsAggregateLine && l.Currency == pair.Key);
-            line.AllMine.Currency = pair.Key;
-            line.AllMine.Sum = pair.Value;
-            var inUsd = _dataModel.AmountInUsd(DateTime.Now, pair.Key, pair.Value);
-            total += inUsd;
-            line.AllMine.SumUsd = inUsd;
-        }
-
-        var full = Totals.First(l => l.IsAggregateLine);
-        full.AllMine.SumUsd = total;
-        full.AllMine.Currency = CurrencyCode.USD;
-
-        foreach (var line in Totals.Where(t => t.AllMine.Sum > 0))
-            line.AllMine.Percent = line.AllMine.SumUsd / total;
-    }
-
-    private void EvaluateDepoTotals()
-    {
-        Totals = new List<DepoTotalVm>();
-
-        int totalCount = 0;
-        decimal total = 0;
-        foreach (var currency in Enum.GetValues(typeof(CurrencyCode)).OfType<CurrencyCode>())
-        {
-            var line = new DepoTotalVm() { Currency = currency };
-
-            var dcs = Rows.Where(r => r.MainCurrency == currency).ToList();
-            var sum = dcs.Sum(d => d.Balance.SafeGetCurrency(currency));
-            if (sum > 0)
-            {
-                totalCount += dcs.Count;
-                var amountInUsd = _dataModel.AmountInUsd(DateTime.Now, currency, sum);
-                total += amountInUsd;
-
-                line.Depo.Pieces = dcs.Count;
-                line.Depo.Sum = sum;
-                line.Depo.SumUsd = amountInUsd;
-                line.Depo.Currency = currency;
-            }
-
-            Totals.Add(line);
-        }
-        var full = new DepoTotalVm() { Currency = CurrencyCode.USD, IsAggregateLine = true };
-        full.Depo.Pieces = totalCount;
-        full.Depo.SumUsd = total;
-        full.Depo.Currency = CurrencyCode.USD;
-
-        foreach (var line in Totals.Where(l => l.Depo.Sum > 0))
-            line.Depo.Percent = line.Depo.SumUsd / full.Depo.SumUsd;
-
-        Totals.Add(full);
-    }
-
-
-    private DepositVm Convert(AccountItemModel accountItemModel)
-    {
-        var depoOffer = _dataModel.DepositOffers
+        var depoOffer = keeperDataModel.DepositOffers
             .First(o => o.Id == accountItemModel.BankAccount!.DepositOfferId);
-        var calc = new TrafficOfAccountCalculator(_dataModel, accountItemModel,
+        var calc = new TrafficOfAccountCalculator(keeperDataModel, accountItemModel,
             new Period(accountItemModel.BankAccount!.StartDate, DateTime.Now));
         var isAddOpen = IsAddOpen(accountItemModel.BankAccount, depoOffer, out var addLimitStr);
         var rate = depoOffer.GetCurrentRate(accountItemModel.BankAccount.StartDate, out string formula);
-        return new DepositVm()
+        return new OpenDepositVm()
         {
             Id = accountItemModel.Id,
             BankName = depoOffer.Bank.Name,

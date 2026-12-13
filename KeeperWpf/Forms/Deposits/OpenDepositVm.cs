@@ -3,7 +3,7 @@ using System.Windows.Media;
 
 namespace KeeperWpf;
 
-public class DepositVm
+public class OpenDepositVm
 {
     public int Id { get; set; }
     public bool IsSelected { get; set; }
