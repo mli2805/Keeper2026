@@ -90,23 +90,18 @@ public class ToDoViewModel(KeeperDataModel dataModel, TodoTaskRepository todoTas
     }
 
     private TodoCategory _selectedCategory = TodoCategory.CountryHouse;
-    public bool IsCountryHouseSelected
+    public TodoCategory SelectedCategory
     {
-        get => _selectedCategory == TodoCategory.CountryHouse;
-        set
-        {
-            if (value) SelectCategory(TodoCategory.CountryHouse);
-        }
+        get => _selectedCategory;
+        set => SelectCategory(value);
     }
 
-    public bool IsCommonSelected
-    {
-        get => _selectedCategory == TodoCategory.Common;
-        set
-        {
-            if (value) SelectCategory(TodoCategory.Common);
-        }
-    }
+    public List<KeyValuePair<TodoCategory, string>> Categories { get; } =
+    [
+        new(TodoCategory.CountryHouse, "Дача"),
+        new(TodoCategory.Keeper, "Keeper"),
+        new(TodoCategory.Common, "Общее"),
+    ];
 
     public List<TodoImportance> ImportanceLevels { get; } = Enum.GetValues(typeof(TodoImportance)).OfType<TodoImportance>().ToList();
 
@@ -123,6 +118,7 @@ public class ToDoViewModel(KeeperDataModel dataModel, TodoTaskRepository todoTas
     public void Initialize(TodoCategory category)
     {
         _selectedCategory = category;
+        NotifyOfPropertyChange(nameof(SelectedCategory));
         RefreshTasks();
     }
 
@@ -161,8 +157,7 @@ public class ToDoViewModel(KeeperDataModel dataModel, TodoTaskRepository todoTas
         if (_selectedCategory == category) return;
 
         _selectedCategory = category;
-        NotifyOfPropertyChange(nameof(IsCountryHouseSelected));
-        NotifyOfPropertyChange(nameof(IsCommonSelected));
+        NotifyOfPropertyChange(nameof(SelectedCategory));
         RefreshTasks();
     }
 

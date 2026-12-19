@@ -349,21 +349,9 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         SetRemindersCount();
     }
 
-    public async Task ShowToDoCountryHouseForm()
+    public async Task ShowToDoForm(TodoCategory category)
     {
-        toDoViewModel.Initialize(TodoCategory.CountryHouse);
-        await windowManager.ShowDialogAsync(toDoViewModel);
-    }
-
-    public async Task ShowToDoKeeperForm()
-    {
-        toDoViewModel.Initialize(TodoCategory.Keeper);
-        await windowManager.ShowDialogAsync(toDoViewModel);
-    }
-
-    public async Task ShowToDoCommonForm()
-    {
-        toDoViewModel.Initialize(TodoCategory.Common);
+        toDoViewModel.Initialize(category);
         await windowManager.ShowDialogAsync(toDoViewModel);
     }
 

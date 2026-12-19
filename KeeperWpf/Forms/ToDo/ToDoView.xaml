@@ -29,12 +29,10 @@
                 <CheckBox Content="Показывать завершенные" IsChecked="{Binding ShowCompleted}"
                           VerticalAlignment="Center" Margin="0,0,20,0"/>
                 <TextBlock Text="Категория:" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                <RadioButton Content="Дача" GroupName="TodoCategory"
-                             IsChecked="{Binding IsCountryHouseSelected}"
-                             VerticalAlignment="Center" Margin="0,2,10,0"/>
-                <RadioButton Content="Общие" GroupName="TodoCategory"
-                             IsChecked="{Binding IsCommonSelected}"
-                             VerticalAlignment="Center" Margin="0,2,0,0"/>
+                <ComboBox ItemsSource="{Binding Categories}"
+                          DisplayMemberPath="Value" SelectedValuePath="Key"
+                          SelectedValue="{Binding SelectedCategory}"
+                          Width="130" Height="24" VerticalAlignment="Center"/>
             </StackPanel>
         </DockPanel>
 

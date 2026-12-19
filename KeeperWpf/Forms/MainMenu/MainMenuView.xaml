@@ -39,36 +39,12 @@
                 <MenuItem.Header>
                     <Image Source="../../Resources/mainmenu/chart.png"/>
                 </MenuItem.Header>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Остатки и сальдо"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowBalancesAndSaldosChart"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Распределение расходов"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowExpensesChart"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Депозиты и валютные разницы"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowDepoPlusCurrenciesChart"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
+                <MenuItem Header="Остатки и сальдо" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowBalancesAndSaldosChart]"/>
+                <MenuItem Header="Распределение расходов" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowExpensesChart]"/>
+                <MenuItem Header="Депозиты и валютные разницы" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowDepoPlusCurrenciesChart]"/>
             </MenuItem>
         </Menu>
 
@@ -82,77 +58,21 @@
                 <MenuItem.Header>
                     <Image Source="../../Resources/mainmenu/apartment.png" Margin="0,3,0,0" Width="24" Height="24"/>
                 </MenuItem.Header>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Платежи по кредиту"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowMortgagePaymentsForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Коммунальные платежи"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowHouseholdPaymentsForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Жировки"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowHouseholdBillsForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Показания счетчиков"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowUtilityMetersForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Показания счетчиков воды"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowWaterUtilityMetersForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Парсинг жировок"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowBillsParsingForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
+                <MenuItem Header="Платежи по кредиту" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowMortgagePaymentsForm]"/>
+                <MenuItem Header="Коммунальные платежи" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowHouseholdPaymentsForm]"/>
+                <MenuItem Header="Жировки" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowHouseholdBillsForm]"/>
+                <MenuItem Header="Показания счетчиков" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowUtilityMetersForm]"/>
+                <MenuItem Header="Показания счетчиков воды" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowWaterUtilityMetersForm]"/>
+                <MenuItem Header="Парсинг жировок" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowBillsParsingForm]"/>
                 <Separator />
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Оплатить коммунальные"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowHouseholdTransactionsForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
+                <MenuItem Header="Оплатить коммунальные" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowHouseholdTransactionsForm]"/>
             </MenuItem>
         </Menu>
 
@@ -168,56 +88,16 @@
                 <MenuItem.Header>
                     <Image Source="../../Resources/mainmenu/stock.png" Width="24" Height="28" />
                 </MenuItem.Header>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Трастовые счета"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowTrustAccountsForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Инвестиционные активы"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowInvestmentAssetsForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Котировки активов"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowAssetRatesForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Транзакции"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowInvestmentTransactionsForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Анализ"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowInvestmentAnalysisForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
+                <MenuItem Header="Трастовые счета" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowTrustAccountsForm]"/>
+                <MenuItem Header="Инвестиционные активы" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowInvestmentAssetsForm]"/>
+                <MenuItem Header="Котировки активов" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowAssetRatesForm]"/>
+                <MenuItem Header="Транзакции" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowInvestmentTransactionsForm]"/>
+                <MenuItem Header="Анализ" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowInvestmentAnalysisForm]"/>
             </MenuItem>
         </Menu>
 
@@ -236,26 +116,10 @@
                         </Border>
                     </Grid>
                 </MenuItem.Header>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Пороги по картам"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowBankAccountMemoForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Все карты и счета"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowPayCardsForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
+                <MenuItem Header="Пороги по картам" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowBankAccountMemoForm]"/>
+                <MenuItem Header="Все карты и счета" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowPayCardsForm]"/>
             </MenuItem>
         </Menu>
         
@@ -279,36 +143,12 @@
                 <MenuItem.Header>
                     <Image Source="../../Resources/mainmenu/list.png" Width="26" Height="28" />
                 </MenuItem.Header>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Дача"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowToDoCountryHouseForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Keeper"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowToDoKeeperForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Общее"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowToDoCommonForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
+                <MenuItem Header="Дача" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowToDoForm('CountryHouse')]"/>
+                <MenuItem Header="Keeper" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowToDoForm('Keeper')]"/>
+                <MenuItem Header="Общее" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowToDoForm('Common')]"/>
             </MenuItem>
         </Menu>
         
@@ -322,26 +162,10 @@
                 <MenuItem.Header>
                     <Image Source="../../Resources/mainmenu/settings.png" Width="24" Height="28" Margin="0,2,0,0" />
                 </MenuItem.Header>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Коллекции кнопок"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowButtonCollectionBuilder"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
-                <MenuItem Background="White" BorderBrush="White">
-                    <MenuItem.Header>
-                        <TextBlock Text="Пороги больших покупок"/>
-                    </MenuItem.Header>
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Click">
-                            <cal:ActionMessage MethodName="ShowLargeExpenseThreholdsForm"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </MenuItem>
+                <MenuItem Header="Коллекции кнопок" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowButtonCollectionBuilder]"/>
+                <MenuItem Header="Пороги больших покупок" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowLargeExpenseThreholdsForm]"/>
                 
             </MenuItem>
         </Menu>
