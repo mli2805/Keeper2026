@@ -115,15 +115,17 @@ public class OneMonthReadingsViewModel(KeeperDataModel dataModel,
             dataModel.UtilityMeters[index] = UtilityMetersInWork;
         }
 
-        _electricityId = await SavePayment(UtilityMeterType.MinskElectricity, _electricityId,
-            ElectricityInWork, dataModel.MinskElectricity);
-        _gasId = await SavePayment(UtilityMeterType.MinskGas, _gasId, GasInWork, dataModel.MinskGas);
+        _electricityId = await SaveReadings(UtilityMeterType.MinskElectricity, _electricityId,
+            ElectricityInWork);
+        _gasId = await SaveReadings(UtilityMeterType.MinskGas, _gasId, GasInWork);
 
         await TryCloseAsync(true);
     }
 
-    private async Task<int> SavePayment(UtilityMeterType meterType, int id,
-        UtilityMeterModel meter, List<UtilityMeterPayment> payments)
+    // это форма показаний счетчиков, здесь мы не знаем тарифы и суммы
+    // когда будут сохраняться платежи на внешней форме, там будут корректироваться Amount, Tariff, Comment
+    private async Task<int> SaveReadings(UtilityMeterType meterType, int id,
+        UtilityMeterModel meter)
     {
         var payment = new UtilityMeterPayment
         {
@@ -132,21 +134,18 @@ public class OneMonthReadingsViewModel(KeeperDataModel dataModel,
             From = meter.From,
             To = meter.To,
             Volume = meter.Volume,
-            Amount = meter.Amount,
-            Tariff = meter.Tariff,
-            Comment = meter.Comment
+            Amount = 0,
+            Tariff = 0,
+            Comment = ""
         };
 
         if (id == 0)
         {
             payment = await utilityMeterRepository.Add(meterType, payment);
-            payments.Add(payment);
         }
         else
         {
             await utilityMeterRepository.Update(meterType, payment);
-            var index = payments.FindIndex(p => p.Id == id);
-            payments[index] = payment;
         }
 
         return payment.Id;

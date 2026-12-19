@@ -6,32 +6,24 @@
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:keeperWpf="clr-namespace:KeeperWpf"
              mc:Ignorable="d" FontSize="14" >
-    <DockPanel>
-        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Name="SaveChanges" Content="Сохранить изменения" Margin="20,10" Height="28" Width="200"/>
-        </StackPanel>
-        <keeperWpf:MyDataGrid DockPanel.Dock="Top" ItemsSource="{Binding Rows}"
+    <keeperWpf:MyDataGrid DockPanel.Dock="Top" ItemsSource="{Binding Rows}"
               AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" 
               CanUserAddRows="False" CanUserDeleteRows="False">
-            <i:Interaction.Behaviors>
-                <keeperWpf:ScrollToBottomOnLoadBehavior />
-            </i:Interaction.Behaviors>
-            <keeperWpf:MyDataGrid.Columns>
-                <keeperWpf:DgLeftAlignedWrappedColumn Header="Дата" Width="90" 
+        <i:Interaction.Behaviors>
+            <keeperWpf:ScrollToBottomOnLoadBehavior />
+        </i:Interaction.Behaviors>
+        <keeperWpf:MyDataGrid.Columns>
+            <keeperWpf:DgLeftAlignedWrappedColumn Header="Дата" Width="90" 
                                     Binding="{Binding ReadingsDate, StringFormat='{}{0:d/MM/yyyy}'}" />
-                <keeperWpf:DgRightAlignedColumn Header="На начало" Width="80" Binding="{Binding From}"/>
-                <keeperWpf:DgRightAlignedColumn Header="Расход" Width="80" Binding="{Binding Volume}"/>
-                <keeperWpf:DgRightAlignedColumn Header="На конец" Width="80" Binding="{Binding To}"/>
-                <keeperWpf:DgRightAlignedColumn Header="Сумма" Width="80" 
+            <keeperWpf:DgRightAlignedColumn Header="На начало" Width="80" Binding="{Binding From}"/>
+            <keeperWpf:DgRightAlignedColumn Header="Расход" Width="80" Binding="{Binding Volume}"/>
+            <keeperWpf:DgRightAlignedColumn Header="На конец" Width="80" Binding="{Binding To}"/>
+            <keeperWpf:DgRightAlignedColumn Header="Сумма" Width="80" 
                                     Binding="{Binding Amount, StringFormat={}{0:N2}}" />
-                <keeperWpf:DgRightAlignedColumn Header="Тариф за eд." Width="90"
+            <keeperWpf:DgRightAlignedColumn Header="Тариф за eд." Width="90"
                                     Binding="{Binding Tariff, StringFormat={}{0:0.00###}}"/>
-                <keeperWpf:DgLeftAlignedWrappedColumn Header="Комментарий" Width="400" 
+            <keeperWpf:DgLeftAlignedWrappedColumn Header="Комментарий" Width="400" 
                                     Binding="{Binding Comment}" />
-            </keeperWpf:MyDataGrid.Columns>
-          
-        </keeperWpf:MyDataGrid>
-      
-    </DockPanel>
-
+        </keeperWpf:MyDataGrid.Columns>
+    </keeperWpf:MyDataGrid>
 </UserControl>

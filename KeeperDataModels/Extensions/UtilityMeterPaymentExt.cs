@@ -2,7 +2,8 @@
 
 public static class UtilityMeterPaymentExt
 {
-    public static UtilityMeterPayment GetLastOrNew(this IEnumerable<UtilityMeterPayment> payments, DateTime readingsDate)
+    public static UtilityMeterPayment GetLastOrNew(
+        this IEnumerable<UtilityMeterPayment> payments, DateTime readingsDate)
     {
         var nextMonth = new DateTime(readingsDate.Year, readingsDate.Month, 1).AddMonths(1);
         var last = payments.Where(p => p.ReadingsDate < nextMonth)

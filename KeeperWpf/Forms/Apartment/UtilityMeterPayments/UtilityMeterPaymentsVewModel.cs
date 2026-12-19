@@ -1,4 +1,5 @@
 ﻿using Caliburn.Micro;
+using System.Threading.Tasks;
 
 namespace KeeperWpf;
 
@@ -17,5 +18,10 @@ public class UtilityMeterPaymentsViewModel(KeeperDataModel keeperDataModel) : Sc
     protected override void OnViewLoaded(object view)
     {
         DisplayName = "Платежи за электроэнергию и газ";
+    }
+
+    public async Task Close()
+    {
+        await TryCloseAsync();
     }
 }

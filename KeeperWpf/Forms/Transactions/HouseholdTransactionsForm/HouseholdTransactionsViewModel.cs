@@ -13,7 +13,8 @@ namespace KeeperWpf;
 
 [ExportViewModel]
 public class HouseholdTransactionsViewModel(KeeperDataModel dataModel, PathFinder pathFinder,
-    HouseholdPaymentsFactory householdPaymentsFactory, TransactionsRepository transactionsRepository,
+    HouseholdPaymentsFactory householdPaymentsFactory, 
+    TransactionsRepository transactionsRepository, UtilityMeterRepository utilityMeterRepository,
         ComboTreesProvider comboTreesProvider, AccNameSelector accNameSelectionControlInitializer,
         OneMonthReadingsViewModel oneMonthReadingsViewModel, IWindowManager windowManager) : Screen
 {
@@ -275,7 +276,42 @@ public class HouseholdTransactionsViewModel(KeeperDataModel dataModel, PathFinde
         var addedTransactions = await transactionsRepository
             .AddTransactions(ToTransactionModels(), dataModel.AcMoDict);
         addedTransactions.ForEach(t => dataModel.Transactions.Add(t.Id, t));
+
+        // скорректировать таблицы показаний счетчиков (добавить Amount, Tariff, Comment)
+        await UpdateReadingsFromTransactions(addedTransactions, UtilityMeterType.MinskElectricity);
+        await UpdateReadingsFromTransactions(addedTransactions, UtilityMeterType.MinskGas);
+        // TODO
+        //await UpdateReadingsFromTransactions(addedTransactions, UtilityMeterType.GaischiElectricity);
+
         await TryCloseAsync(true);
+    }
+
+    private async Task UpdateReadingsFromTransactions(
+        List<TransactionModel> addedTransactions, UtilityMeterType utilityMeterType)
+    {
+        var categoryId = utilityMeterType.ToCategoryId();
+
+        var transaction = addedTransactions.FirstOrDefault(t => t.Category!.Id == categoryId);
+        if (transaction != null)
+        {
+            var thisMontsReadings = GetThisMonthReadings(utilityMeterType);
+            if (thisMontsReadings != null)
+            {
+                thisMontsReadings.Amount = (double)transaction.Amount;
+                thisMontsReadings.Tariff = Math.Round((double)transaction.Amount / thisMontsReadings.Volume, 4);
+                thisMontsReadings.Comment = transaction.Comment;
+
+                await utilityMeterRepository.Update(utilityMeterType, thisMontsReadings);
+            }
+        }
+    }
+
+    private UtilityMeterPayment? GetThisMonthReadings(UtilityMeterType utilityMeterType)
+    {
+        var list = dataModel.GetListByType(utilityMeterType);
+        return list.FirstOrDefault(r =>
+            r.ReadingsDate.Year == DateTime.Today.Year &&
+                r.ReadingsDate.Month == DateTime.Today.Month);
     }
 
     public async Task Cancel()
