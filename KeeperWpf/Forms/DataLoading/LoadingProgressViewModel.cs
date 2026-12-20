@@ -47,7 +47,7 @@ public class LoadingProgressViewModel(PathFinder pathFinder,
     
     private async Task<KeeperDataModel?> TryLoadDataModelFromBackupFiles()
     {
-        var backupFolder = pathFinder.GetModelJsonBackupFolder();
+        var backupFolder = pathFinder.GetBackupFolder();
 
         KeeperDataModel? keeperDataModel;
         try

@@ -1,0 +1,82 @@
+﻿<UserControl x:Class="KeeperWpf.OneBillView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:KeeperWpf" 
+             FontSize="14" 
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance Type=local:OneBillViewModel}"
+             DataContext="{Binding .}"
+             >
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10">
+            <StackPanel Margin="0,0,20,0">
+                <TextBlock Text="Адрес"/>
+                <TextBlock Text="Лицевой счет"/>
+                <TextBlock Text="Период"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="{Binding Bill.Header.Address}"/>
+                <TextBlock Text="{Binding Bill.Header.AccountNumber}"/>
+                <TextBlock Text="{Binding Bill.Header.Period, StringFormat={}{0:yyyy MMMM}}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <DataGrid DockPanel.Dock="Top" ItemsSource="{Binding Bill.Rows}" 
+                  IsReadOnly="True" Height="400"
+                  AutoGenerateColumns="False" CanUserAddRows="False" 
+                  CanUserDeleteRows="False" CanUserSortColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Услуга" Width="420" 
+                                    Binding="{Binding ServiceName, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Ед." Binding="{Binding Unit, UpdateSourceTrigger=PropertyChanged}" 
+                                    Width="70" />
+                <DataGridTextColumn Header="Объем" Binding="{Binding Volume, UpdateSourceTrigger=PropertyChanged}" 
+                                    Width="100" />
+                <DataGridTextColumn Header="Тариф" Binding="{Binding Tariff, UpdateSourceTrigger=PropertyChanged}" Width="100" />
+                <DataGridTextColumn Header="Начислено" Binding="{Binding Charged, UpdateSourceTrigger=PropertyChanged}" Width="110" />
+                <DataGridTextColumn Header="Перерасчет" Binding="{Binding Recalculation, UpdateSourceTrigger=PropertyChanged}" Width="110" />
+                <DataGridTextColumn Header="Итого" Binding="{Binding Total, UpdateSourceTrigger=PropertyChanged}" Width="110" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Right" Margin="24,5,0,0">
+            <Grid HorizontalAlignment="Right">
+                <Grid.Resources>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="Margin" Value="0,2,12,2" />
+                    </Style>
+                    <Style TargetType="TextBox">
+                        <Setter Property="Margin" Value="0,2" />
+                        <Setter Property="IsReadOnly" Value="{Binding IsReadOnly}" />
+                    </Style>
+                </Grid.Resources>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="270" />
+                    <ColumnDefinition Width="110" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="Итого начислено" />
+                <TextBox Grid.Column="1" Text="{Binding Bill.Footer.TotalAccrued, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Row="1" Text="Переходящий остаток" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Bill.Footer.Carryover, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Row="2" Text="Пеня" />
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Bill.Footer.Penalty, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Row="3" Text="Возмещение земельного налога" />
+                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Bill.Footer.LandTax, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Row="4" Text="Всего к оплате" />
+                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Bill.Footer.TotalDue, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+        </StackPanel>
+
+        <StackPanel/>
+    </DockPanel>
+</UserControl>

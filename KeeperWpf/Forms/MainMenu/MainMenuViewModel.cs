@@ -18,7 +18,8 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
     //
     MortgagePaymentsViewModel mortgagePaymentsViewModel, BillsParsingViewModel billsParsingViewModel,
     UtilityMetersViewModel utilityMetersViewModel, UtilityMeterPaymentsViewModel utilityMeterPaymentsViewModel,
-    HouseholdTransactionsViewModel householdTransactionsViewModel, 
+    HouseholdTransactionsViewModel householdTransactionsViewModel,
+    ApartmentBillViewModel apartmentBillViewModel, HouseholdBillsViewModel householdBillsViewModel,
     CarsViewModel carsViewModel,
     OpenDepositsViewModel openDepositsViewModel, CardsAndAccountsViewModel cardsAndAccountsViewModel,
     // trust:
@@ -249,6 +250,12 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         await windowManager.ShowDialogAsync(vm);
     }
 
+    public async Task ShowApartmentBillsForm()
+    {
+        apartmentBillViewModel.Initialize();
+        await windowManager.ShowDialogAsync(apartmentBillViewModel);
+    }
+
     public async Task ShowHouseholdBillsForm()
     {
         var vm = IoC.Get<HouseholdBillsViewModel>();
@@ -378,7 +385,7 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         shellPartsBinder.FooterVisibility = Visibility.Visible;
         try
         {
-            var jsonBackupFolder = pathFinder.GetModelJsonBackupFolder();
+            var jsonBackupFolder = pathFinder.GetBackupFolder();
             var exception = await keeperDataModel.SaveToJsonFiles(jsonBackupFolder);
             if (exception != null)
             {

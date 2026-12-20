@@ -62,6 +62,8 @@
                           cal:Message.Attach="[Event Click] = [Action ShowMortgagePaymentsForm]"/>
                 <MenuItem Header="Коммунальные платежи" Background="White" BorderBrush="White"
                           cal:Message.Attach="[Event Click] = [Action ShowHouseholdPaymentsForm]"/>
+                <MenuItem Header="Счета за квартиру" Background="White" BorderBrush="White"
+                          cal:Message.Attach="[Event Click] = [Action ShowApartmentBillsForm]"/>
                 <MenuItem Header="Жировки" Background="White" BorderBrush="White"
                           cal:Message.Attach="[Event Click] = [Action ShowHouseholdBillsForm]"/>
                 <MenuItem Header="Показания счетчиков" Background="White" BorderBrush="White"
