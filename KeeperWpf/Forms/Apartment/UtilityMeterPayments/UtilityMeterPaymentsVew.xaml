@@ -7,8 +7,12 @@
         mc:Ignorable="d" FontSize="14"
         SizeToContent="Width" WindowStartupLocation="CenterScreen">
     <DockPanel>
-        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+        <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
             <Button Name="Close" Content="Закрыть" Margin="20,10" Height="28" Width="120"/>
+        </StackPanel> 
+        <StackPanel DockPanel.Dock="Bottom" Margin="5" HorizontalAlignment="Left">
+            <TextBlock Text="На форме Оплата коммунальных вводим Показания счетчиков"/>
+            <TextBlock Text="Затем, когда сохраняем проведенные платежи, записываются суммы, тарифы и примечания"/>
         </StackPanel>
         <TabControl>
             <TabItem Header="  Минск Электричество  " >

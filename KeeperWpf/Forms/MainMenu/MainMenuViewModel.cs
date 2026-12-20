@@ -235,6 +235,7 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         await windowManager.ShowDialogAsync(vm);
     }
 
+    #region Apartment
     public async Task ShowMortgagePaymentsForm()
     {
         mortgagePaymentsViewModel.Initialize();
@@ -276,6 +277,7 @@ public class MainMenuViewModel(IWindowManager windowManager, PathFinder pathFind
         householdTransactionsViewModel.Initialize();
         await windowManager.ShowDialogAsync(householdTransactionsViewModel);
     }
+    #endregion
 
     public async Task ShowCarForm()
     {
